@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)</title>
   <meta name="description" content="One carefully matched virtual assistant from the Philippines, managed with an American eye. Flat $10/hr. 6–10 day search. 7-day replacement guarantee." />
+  <link rel="icon" type="image/png" href="ewc-logo.png" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,9 +59,20 @@
     .header-inner {
       display: flex; align-items: center; justify-content: space-between; height: 72px;
     }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
     .logo img {
-      height: 42px;
-      width: auto;
+      height: 46px;
+      width: 46px;
+      border-radius: 50%;
+      object-fit: cover;
     }
     nav { display: flex; align-items: center; gap: 28px; }
     nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
@@ -416,7 +428,7 @@
         "@type": "EmploymentAgency",
         "name": "EWC Virtue Assist",
         "url": "https://ewcvirtueassist.com",
-        "logo": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png",
+        "logo": "https://ewcvirtueassist.com/ewc-logo.png",
         "image": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png",
         "description": "EWC Virtue Assist connects small businesses with dedicated, live video-vetted Filipino virtual assistants at $10/hr ($12/hr for AutoCAD and technical drafting) with a 7-day replacement guarantee.",
         "email": "ewcvirtueassist@gmail.com",
@@ -562,7 +574,8 @@
   <header>
     <div class="container header-inner">
       <a href="/" class="logo">
-        <img src="EWC_Virtue_Assist_Logo.png" alt="EWC Virtue Assist" />
+        <img src="ewc-logo.png" alt="EWC Virtue Assist" />
+        <span>EWC Virtue Assist</span>
       </a>
       <nav>
         <a href="#concerns">Common Concerns</a>
