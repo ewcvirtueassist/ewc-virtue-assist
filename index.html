@@ -317,6 +317,35 @@
     .diff-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
     .diff-item p { font-size: 0.95rem; opacity: 0.9; line-height: 1.55; }
 
+    /* Specialized VA Services */
+    .specialized { background: var(--bg-alt); }
+    .specialized-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .specialized-card {
+      background: white; border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius); padding: 30px 26px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .specialized-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .specialized-tag {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .specialized-card h3 {
+      font-size: 1.2rem; font-weight: 800; color: var(--primary);
+      margin-bottom: 12px; line-height: 1.25;
+    }
+    .specialized-card p {
+      font-size: 0.96rem; color: var(--text-muted); line-height: 1.6;
+      margin-bottom: 20px; flex-grow: 1;
+    }
+    .specialized-meta {
+      font-size: 0.88rem; font-weight: 600; color: var(--primary);
+      margin-bottom: 16px;
+    }
+
     /* Pricing */
     .pricing { background: white; }
     .pricing-card {
@@ -398,7 +427,7 @@
     /* Responsive */
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .benefits-grid, .testimonials, .who-grid, .story-grid, .concerns-grid { grid-template-columns: 1fr; }
+      .benefits-grid, .testimonials, .who-grid, .story-grid, .concerns-grid, .specialized-grid { grid-template-columns: 1fr; }
       .process-steps { grid-template-columns: 1fr 1fr; }
       .diff-grid { grid-template-columns: 1fr; }
       nav { display: none; }
@@ -430,9 +459,9 @@
         "url": "https://ewcvirtueassist.com",
         "logo": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.jpg",
         "image": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png",
-        "description": "EWC Virtue Assist connects small businesses with dedicated, live video-vetted Filipino virtual assistants at $10/hr ($12/hr for AutoCAD and technical drafting) with a 7-day replacement guarantee.",
+        "description": "EWC Virtue Assist connects small businesses with dedicated, live video-vetted Filipino virtual assistants at $10/hr all inclusive, with no other fees, a 10 hr/week minimum, any time zone, and a 7-day replacement guarantee.",
         "email": "ewcvirtueassist@gmail.com",
-        "priceRange": "$10-$12/hr",
+        "priceRange": "$10/hr",
         "founder": {
           "@type": "Person",
           "name": "George Flansbaum"
@@ -454,7 +483,7 @@
             "name": "How much does a virtual assistant from EWC Virtue Assist cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The rate is $10 per hour, or $12 per hour for AutoCAD and technical drafting roles. Payroll is handled by us and there are no hidden placement fees."
+              "text": "The rate is $10/hr all inclusive, with no other fees. The minimum is 10 hours per week, and assistants can work any time zone. Payroll is handled by us."
             }
           },
           {
@@ -502,7 +531,7 @@
             "name": "What tasks can an EWC Virtue Assist virtual assistant handle?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We match dedicated Filipino virtual assistants for executive administration, email and calendar management, bookkeeping and billing (QuickBooks and Xero), customer service, data entry, AutoCAD technical drafting, real estate transaction coordination, social media management, and AI operations support."
+              "text": "We match dedicated Filipino virtual assistants for executive administration, email and calendar management, bookkeeping and billing (QuickBooks and Xero), operations and back-office support for engineering, lighting, building, and interior design firms, real estate transaction coordination, customer service, data entry, social media management, and AI operations support."
             }
           },
           {
@@ -534,7 +563,7 @@
             "name": "Are there placement fees or hidden costs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The rate is $10/hr, or $12/hr for AutoCAD and technical drafting roles, invoiced for total hours, with no hidden fees."
+              "text": "No. The rate is $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and coverage for any time zone."
             }
           },
           {
@@ -558,7 +587,7 @@
             "name": "Can you place a senior specialist, like a CPA or licensed engineer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "That is not our sweet spot. We place assistants for bookkeeping and billing, executive administration, AutoCAD technical drafting, real estate transaction coordination, customer service, data entry, social media, and AI operations. If you need a licensed specialist, we will tell you honestly."
+              "text": "That is not our sweet spot. We place assistants for bookkeeping and billing, executive administration, operations and back-office support, real estate transaction coordination, customer service, data entry, social media, and AI operations. If you need a licensed specialist, we will tell you honestly."
             }
           }
         ]
@@ -573,11 +602,12 @@
   <!-- HEADER -->
   <header>
     <div class="container header-inner">
-      <a href="/" class="logo">
+      <a href="index.html" class="logo">
         <img src="EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" />
         <span>EWC Virtue Assist</span>
       </a>
       <nav>
+        <a href="#services">Services</a>
         <a href="#concerns">Common Concerns</a>
         <a href="#how">How It Works</a>
         <a href="#why">Why Us</a>
@@ -686,7 +716,7 @@
         </div>
         <div class="concern-card">
           <h3 class="concern-q">“What if it just isn’t a good fit?”</h3>
-          <p class="concern-a">Tell us at any time. We find you a replacement <strong>within 7 days</strong>. Hiring alone means doing the search, vetting, payroll, and replacement yourself. Here we handle it for $10/hr ($12/hr for AutoCAD and technical drafting), with no hidden fees.</p>
+          <p class="concern-a">Tell us at any time. We find you a replacement <strong>within 7 days</strong>. Hiring alone means doing the search, vetting, payroll, and replacement yourself. Here we handle it for $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and any time zone.</p>
         </div>
       </div>
       <div class="short-wrap">
@@ -740,7 +770,7 @@
         </div>
         <div class="benefit-card">
           <h3>Simple, transparent pricing</h3>
-          <p>$10/hr, or $12/hr for AutoCAD and technical drafting. We run payroll and invoice you for total hours, biweekly or monthly, whichever suits you. No hidden fees.</p>
+          <p>$10/hr all inclusive, with no other fees. 10 hr/week minimum, any time zone. We run payroll and invoice you for total hours, biweekly or monthly, whichever suits you.</p>
         </div>
       </div>
     </div>
@@ -773,7 +803,7 @@
         <div class="step">
           <div class="step-number">4</div>
           <h3>You meet your assistant</h3>
-          <p>Clear profile with strengths, honest skill gaps, and terms — then a start date.</p>
+          <p>Clear profile with strengths, honest skill gaps, and terms, then a start date.</p>
         </div>
       </div>
     </div>
@@ -828,7 +858,7 @@
             That background shapes how we work: listen first, understand the person and the work, then match with care. Caroline, who is Filipina, helps bridge culture and language so small misunderstandings do not become big ones.
           </p>
           <p>
-            If the fit is not right, tell us at any time. We find you a replacement within 7 days. Our clients stay because we work on trust — and some have been with us for over five years.
+            If the fit is not right, tell us at any time. We find you a replacement within 7 days. Our clients stay because we work on trust, and some have been with us for over five years.
           </p>
           <p>
             We also share honest talk about hiring VAs on our YouTube channel, <a href="https://www.youtube.com/@BothSidesOfTheHireVA" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Both Sides of the Hire</a>. Watch our latest video:
@@ -892,19 +922,19 @@
       <div class="diff-grid">
         <div class="diff-item">
           <h3>Bookkeeping and billing</h3>
-          <p>Bookkeeping and billing in QuickBooks or Xero.</p>
+          <p>Bookkeeping, billing, and payroll prep in QuickBooks or Xero for small businesses, salons, service studios, and accounting teams.</p>
         </div>
         <div class="diff-item">
           <h3>Executive administration</h3>
           <p>Email, calendar, and scheduling handled, so you can stay on the work only you can do.</p>
         </div>
         <div class="diff-item">
-          <h3>AutoCAD technical drafting</h3>
-          <p>Technical drafting support for engineering, building, and design firms. $12/hr.</p>
+          <h3>Operations and back-office support</h3>
+          <p>Admin, document prep, vendor follow-up, quotes, and spreadsheet tracking for engineering, lighting, building, and interior design firms.</p>
         </div>
         <div class="diff-item">
           <h3>Real estate transaction coordination</h3>
-          <p>Keeping the paperwork and deadlines on your transactions moving.</p>
+          <p>Keeping paperwork, CRM updates, and deadlines moving for real estate agents, transaction teams, and service businesses.</p>
         </div>
         <div class="diff-item">
           <h3>Customer service and data entry</h3>
@@ -912,7 +942,41 @@
         </div>
         <div class="diff-item">
           <h3>Social media and AI operations</h3>
-          <p>Posting, scheduling, and support with the AI tools your business uses.</p>
+          <p>Posting, scheduling, and daily support with the AI tools your business uses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALIZED VA SERVICES -->
+  <section class="specialized" id="services">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label">Specialized VA Services</div>
+        <h2 class="section-title">Explore our dedicated virtual assistant roles</h2>
+        <p class="section-sub">Every role is $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and coverage for any time zone.</p>
+      </div>
+      <div class="specialized-grid">
+        <div class="specialized-card">
+          <div class="specialized-tag">Finance &amp; Accounting</div>
+          <h3>Bookkeeping &amp; Payroll Support VAs</h3>
+          <p>For small business owners, salons, service studios, and accounting teams needing daily bookkeeping, billing, payroll prep, and QuickBooks or Xero support.</p>
+          <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
+          <a href="bookkeeping-payroll-va.html" class="btn btn-outline btn-sm">Learn More</a>
+        </div>
+        <div class="specialized-card">
+          <div class="specialized-tag">Admin &amp; Operations</div>
+          <h3>Executive Assistant &amp; Back-Office VAs</h3>
+          <p>For busy US and Canada owners and operations heads in engineering, lighting, building, interior design, and service firms who need steady daily admin support.</p>
+          <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
+          <a href="executive-assistant-va.html" class="btn btn-outline btn-sm">Learn More</a>
+        </div>
+        <div class="specialized-card">
+          <div class="specialized-tag">Real Estate &amp; Service</div>
+          <h3>Real Estate &amp; Service Business VAs</h3>
+          <p>For real estate agents, transaction teams, and small service businesses needing transaction coordination, CRM updates, inbox care, and client follow-up.</p>
+          <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
+          <a href="real-estate-service-va.html" class="btn btn-outline btn-sm">Learn More</a>
         </div>
       </div>
     </div>
@@ -929,14 +993,14 @@
       <div class="pricing-card">
         <div class="section-label" style="margin-bottom: 4px;">Flat Client Rate</div>
         <div class="price">$10 <span>/hr</span></div>
-        <p style="color: var(--text-muted); margin-bottom: 8px;">Invoiced for total hours — biweekly or monthly</p>
+        <p style="color: var(--text-muted); margin-bottom: 8px;">All inclusive, no other fees. Invoiced biweekly or monthly.</p>
         <ul class="pricing-features">
           <li>Hand-matched virtual assistant from the Philippines</li>
-          <li>AutoCAD and technical drafting roles: $12/hr</li>
-          <li>Live video verification of workstation & credentials</li>
-          <li>Payroll & employment handled by EWC</li>
-          <li>Flexible hours, minimum 10 hours per week</li>
-          <li>Ongoing support from George & Caroline</li>
+          <li>$10/hr all inclusive, no placement fees or hidden costs</li>
+          <li>Live video verification of workstation &amp; credentials</li>
+          <li>Payroll &amp; employment handled by EWC</li>
+          <li>10 hr/week minimum, any time zone</li>
+          <li>Ongoing support from George &amp; Caroline</li>
           <li>7-day replacement if the fit isn’t right</li>
         </ul>
         <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" style="width: 100%;" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book Your Free Intro Call</a>
@@ -964,7 +1028,7 @@
             What does it cost?
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">$10/hr covers everything, with no other fees. AutoCAD and technical drafting roles are $12/hr because the assistant most likely has an engineering background.</div>
+          <div class="faq-answer">$10/hr all inclusive, with no other fees. The minimum is 10 hours per week, and your assistant can work any time zone.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
@@ -1041,7 +1105,7 @@
             What tasks can an EWC Virtue Assist virtual assistant handle?
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">We match dedicated Filipino virtual assistants for executive administration, email and calendar management, bookkeeping and billing (QuickBooks and Xero), customer service, data entry, AutoCAD technical drafting, real estate transaction coordination, social media management, and AI operations support.</div>
+          <div class="faq-answer">We match dedicated Filipino virtual assistants for executive administration, email and calendar management, bookkeeping and billing (QuickBooks and Xero), operations and back-office support for engineering, lighting, building, and interior design firms, real estate transaction coordination, customer service, data entry, social media management, and AI operations support.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
@@ -1069,7 +1133,7 @@
             Are there placement fees or hidden costs?
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">No. The rate is $10/hr, or $12/hr for AutoCAD and technical drafting roles, invoiced for total hours, with no hidden fees.</div>
+          <div class="faq-answer">No. The rate is $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and coverage for any time zone.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
@@ -1090,7 +1154,7 @@
             Can you place a senior specialist, like a CPA or licensed engineer?
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">That is not our sweet spot. We place assistants for bookkeeping and billing, executive administration, AutoCAD technical drafting, real estate transaction coordination, customer service, data entry, social media, and AI operations. If you need a licensed specialist, we will tell you honestly.</div>
+          <div class="faq-answer">That is not our sweet spot. We place assistants for bookkeeping and billing, executive administration, operations and back-office support, real estate transaction coordination, customer service, data entry, social media, and AI operations. If you need a licensed specialist, we will tell you honestly.</div>
         </div>
       </div>
     </div>
@@ -1117,6 +1181,9 @@
           <p>Virtual assistants from the Philippines,<br>managed with an American eye.</p>
         </div>
         <div class="footer-links">
+          <a href="bookkeeping-payroll-va.html">Bookkeeping &amp; Payroll VA</a>
+          <a href="executive-assistant-va.html">Executive Assistant VA</a>
+          <a href="real-estate-service-va.html">Real Estate &amp; Service VA</a>
           <a href="https://cal.com/ewcvirtueassist/30min" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Call</a>
           <a href="mailto:ewcvirtueassist@gmail.com">Email Us</a>
           <a href="https://www.facebook.com/BothSidesoftheHire" target="_blank" rel="noopener">Facebook</a>
