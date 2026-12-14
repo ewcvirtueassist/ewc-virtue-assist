@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)</title>
-  <meta name="description" content="One carefully matched virtual assistant from the Philippines, managed with an American eye. Flat $10/hr. 6–10 day search. 7-day replacement guarantee." />
-  <link rel="icon" type="image/jpeg" href="EWC_Virtue_Assist_Logo.jpg" />
-  
+  <meta name="description" content="One carefully matched virtual assistant from the Philippines, managed with an American eye. Flat $10/hr. 6-10 day search. 7-day replacement guarantee." />
+  <link rel="canonical" href="https://ewcvirtueassist.com/" />
+  <link rel="icon" type="image/jpeg" href="/EWC_Virtue_Assist_Logo.jpg" />
+  <link rel="apple-touch-icon" href="/EWC_Virtue_Assist_Logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   
   <style>
     :root {
@@ -40,6 +44,18 @@
       font-size: 17px;
     }
     a { color: inherit; text-decoration: none; }
+    .inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--white);
+      padding: 10px 16px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
     img { max-width: 100%; height: auto; display: block; }
 
     .container {
@@ -445,8 +461,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)" />
   <meta property="og:description" content="One carefully matched virtual assistant from the Philippines, managed with an American eye. Flat $10/hr. 6-10 day search. 7-day replacement guarantee." />
-  <meta property="og:url" content="https://ewcvirtueassist.com" />
+  <meta property="og:url" content="https://ewcvirtueassist.com/" />
   <meta property="og:image" content="https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png" />
+
+  <!-- X (Twitter) Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@BothSidesHire" />
+  <meta name="twitter:title" content="EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)" />
+  <meta name="twitter:description" content="One carefully matched virtual assistant from the Philippines, managed with an American eye. Flat $10/hr. 6-10 day search. 7-day replacement guarantee." />
+  <meta name="twitter:image" content="https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png" />
 
   <!-- JSON-LD Structured Data for AI & Search Engines -->
   <script type="application/ld+json">
@@ -455,8 +478,9 @@
     "@graph": [
       {
         "@type": "EmploymentAgency",
+        "@id": "https://ewcvirtueassist.com/#organization",
         "name": "EWC Virtue Assist",
-        "url": "https://ewcvirtueassist.com",
+        "url": "https://ewcvirtueassist.com/",
         "logo": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.jpg",
         "image": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png",
         "description": "EWC Virtue Assist connects small businesses with dedicated, live video-vetted Filipino virtual assistants at $10/hr all inclusive, with no other fees, a 10 hr/week minimum, any time zone, and a 7-day replacement guarantee.",
@@ -470,10 +494,44 @@
         "sameAs": [
           "https://www.facebook.com/BothSidesoftheHire",
           "https://youtube.com/@BothSidesOfTheHireVA",
-          "https://linkedin.com/in/george-flansbaum/",
+          "https://www.linkedin.com/in/george-flansbaum/",
           "https://instagram.com/ewcvirtue",
           "https://x.com/BothSidesHire"
         ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ewcvirtueassist.com/#webpage",
+        "url": "https://ewcvirtueassist.com/",
+        "name": "EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)",
+        "dateModified": "2026-12-14",
+        "about": {
+          "@id": "https://ewcvirtueassist.com/#organization"
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://ewcvirtueassist.com/#service",
+        "name": "Dedicated Filipino Virtual Assistant Placement & Management",
+        "serviceType": "Virtual Assistant Staffing",
+        "provider": {
+          "@id": "https://ewcvirtueassist.com/#organization"
+        },
+        "areaServed": ["US", "CA", "AU", "GB"],
+        "offers": {
+          "@type": "Offer",
+          "price": "10.00",
+          "priceCurrency": "USD",
+          "priceValidUntil": "2026-12-31",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "10.00",
+            "priceCurrency": "USD",
+            "unitText": "HOUR"
+          },
+          "url": "https://ewcvirtueassist.com/"
+        }
       },
       {
         "@type": "FAQPage",
@@ -598,12 +656,13 @@
 
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- HEADER -->
   <header>
     <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <img src="EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" />
+      <a href="/" class="logo">
+        <img src="/EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" />
         <span>EWC Virtue Assist</span>
       </a>
       <nav>
@@ -617,6 +676,8 @@
       </nav>
     </div>
   </header>
+
+  <main id="main-content">
 
   <!-- HERO -->
   <section class="hero">
@@ -642,7 +703,7 @@
         <div class="hero-stats">
           <div class="stat">
             <div class="stat-value">$10/hr</div>
-            <div class="stat-label">Flat client rate</div>
+            <div class="stat-label">Flat client rate (2026)</div>
           </div>
           <div class="stat">
             <div class="stat-value">6–10</div>
@@ -846,7 +907,7 @@
     <div class="container">
       <div class="story-grid">
         <div class="story-photo">
-          <img src="george-caroline-closeup.png" alt="George and Caroline – EWC Virtue Assist" />
+          <img src="/george-caroline-closeup.webp" alt="George and Caroline, EWC Virtue Assist" width="800" height="800" loading="lazy" />
         </div>
         <div class="story-content">
           <div class="section-label">Our Story</div>
@@ -922,11 +983,11 @@
       <div class="diff-grid">
         <div class="diff-item">
           <h3>Bookkeeping and billing</h3>
-          <p>Bookkeeping, billing, and payroll prep in QuickBooks or Xero for small businesses, salons, service studios, and accounting teams.</p>
+          <p><a href="/bookkeeping-payroll-va" class="inline-link">Bookkeeping, billing, and payroll prep</a> in QuickBooks or Xero for small businesses, salons, service studios, and accounting teams.</p>
         </div>
         <div class="diff-item">
           <h3>Executive administration</h3>
-          <p>Email, calendar, and scheduling handled, so you can stay on the work only you can do.</p>
+          <p><a href="/executive-assistant-va" class="inline-link">Email, calendar, and scheduling</a> handled, so you can stay on the work only you can do.</p>
         </div>
         <div class="diff-item">
           <h3>Operations and back-office support</h3>
@@ -934,7 +995,7 @@
         </div>
         <div class="diff-item">
           <h3>Real estate transaction coordination</h3>
-          <p>Keeping paperwork, CRM updates, and deadlines moving for real estate agents, transaction teams, and service businesses.</p>
+          <p>Keeping paperwork, CRM updates, and deadlines moving for <a href="/real-estate-service-va" class="inline-link">real estate agents, transaction teams, and service businesses</a>.</p>
         </div>
         <div class="diff-item">
           <h3>Customer service and data entry</h3>
@@ -954,7 +1015,7 @@
       <div class="text-center">
         <div class="section-label">Specialized VA Services</div>
         <h2 class="section-title">Explore our dedicated virtual assistant roles</h2>
-        <p class="section-sub">Every role is $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and coverage for any time zone.</p>
+        <p class="section-sub">Every role is $10/hr all inclusive (2026 rate), with no other fees, a 10 hr/week minimum, and coverage for any time zone.</p>
       </div>
       <div class="specialized-grid">
         <div class="specialized-card">
@@ -962,21 +1023,21 @@
           <h3>Bookkeeping &amp; Payroll Support VAs</h3>
           <p>For small business owners, salons, service studios, and accounting teams needing daily bookkeeping, billing, payroll prep, and QuickBooks or Xero support.</p>
           <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
-          <a href="bookkeeping-payroll-va.html" class="btn btn-outline btn-sm">Learn More</a>
+          <a href="/bookkeeping-payroll-va" class="btn btn-outline btn-sm">Learn More</a>
         </div>
         <div class="specialized-card">
           <div class="specialized-tag">Admin &amp; Operations</div>
           <h3>Executive Assistant &amp; Back-Office VAs</h3>
           <p>For busy US and Canada owners and operations heads in engineering, lighting, building, interior design, and service firms who need steady daily admin support.</p>
           <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
-          <a href="executive-assistant-va.html" class="btn btn-outline btn-sm">Learn More</a>
+          <a href="/executive-assistant-va" class="btn btn-outline btn-sm">Learn More</a>
         </div>
         <div class="specialized-card">
           <div class="specialized-tag">Real Estate &amp; Service</div>
           <h3>Real Estate &amp; Service Business VAs</h3>
           <p>For real estate agents, transaction teams, and small service businesses needing transaction coordination, CRM updates, inbox care, and client follow-up.</p>
           <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
-          <a href="real-estate-service-va.html" class="btn btn-outline btn-sm">Learn More</a>
+          <a href="/real-estate-service-va" class="btn btn-outline btn-sm">Learn More</a>
         </div>
       </div>
     </div>
@@ -993,7 +1054,7 @@
       <div class="pricing-card">
         <div class="section-label" style="margin-bottom: 4px;">Flat Client Rate</div>
         <div class="price">$10 <span>/hr</span></div>
-        <p style="color: var(--text-muted); margin-bottom: 8px;">All inclusive, no other fees. Invoiced biweekly or monthly.</p>
+        <p style="color: var(--text-muted); margin-bottom: 8px;">All inclusive, no other fees. Invoiced biweekly or monthly. Pricing verified <time datetime="2026-12">December 2026</time>.</p>
         <ul class="pricing-features">
           <li>Hand-matched virtual assistant from the Philippines</li>
           <li>$10/hr all inclusive, no placement fees or hidden costs</li>
@@ -1105,7 +1166,7 @@
             What tasks can an EWC Virtue Assist virtual assistant handle?
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer">We match dedicated Filipino virtual assistants for executive administration, email and calendar management, bookkeeping and billing (QuickBooks and Xero), operations and back-office support for engineering, lighting, building, and interior design firms, real estate transaction coordination, customer service, data entry, social media management, and AI operations support.</div>
+          <div class="faq-answer">We match dedicated Filipino virtual assistants for <a href="/executive-assistant-va" class="inline-link">executive administration</a>, email and calendar management, <a href="/bookkeeping-payroll-va" class="inline-link">bookkeeping and billing</a> (QuickBooks and Xero), operations and back-office support for engineering, lighting, building, and interior design firms, <a href="/real-estate-service-va" class="inline-link">real estate transaction coordination</a>, customer service, data entry, social media management, and AI operations support.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" onclick="toggleFaq(this)">
@@ -1172,6 +1233,8 @@
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer>
     <div class="container">
@@ -1181,13 +1244,13 @@
           <p>Virtual assistants from the Philippines,<br>managed with an American eye.</p>
         </div>
         <div class="footer-links">
-          <a href="bookkeeping-payroll-va.html">Bookkeeping &amp; Payroll VA</a>
-          <a href="executive-assistant-va.html">Executive Assistant VA</a>
-          <a href="real-estate-service-va.html">Real Estate &amp; Service VA</a>
+          <a href="/bookkeeping-payroll-va">Bookkeeping &amp; Payroll VA</a>
+          <a href="/executive-assistant-va">Executive Assistant VA</a>
+          <a href="/real-estate-service-va">Real Estate &amp; Service VA</a>
           <a href="https://cal.com/ewcvirtueassist/30min" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Call</a>
           <a href="mailto:ewcvirtueassist@gmail.com">Email Us</a>
           <a href="https://www.facebook.com/BothSidesoftheHire" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://linkedin.com/in/george-flansbaum" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/george-flansbaum/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.youtube.com/@BothSidesOfTheHireVA" target="_blank" rel="noopener">YouTube</a>
           <a href="https://instagram.com/ewcvirtue" target="_blank" rel="noopener">Instagram</a>
           <a href="https://x.com/BothSidesHire" target="_blank" rel="noopener">X</a>
