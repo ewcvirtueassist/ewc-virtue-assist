@@ -15,449 +15,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  
-  <style>
-    :root {
-      /* Brand palette sampled from the YouTube banner */
-      --primary: #0A1F44;        /* navy */
-      --primary-dark: #0A1F44;
-      --accent: #B8901A;         /* gold */
-      --accent-hover: #9A7815;
-      --slate: #2E405F;          /* banner secondary text */
-      --bg: #FFFFFF;
-      --bg-alt: #F4F6FA;
-      --text: #0A1F44;
-      --text-muted: #2E405F;
-      --white: #FFFFFF;
-      --border: #E2E6ED;
-      --radius: 12px;
-      --shadow: 0 4px 24px rgba(10, 31, 68, 0.08);
-      --shadow-lg: 0 12px 40px rgba(10, 31, 68, 0.12);
-    }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.6;
-      font-size: 17px;
-    }
-    a { color: inherit; text-decoration: none; }
-    .inline-link { color: var(--accent); font-weight: 600; text-decoration: underline; }
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--primary);
-      color: var(--white);
-      padding: 10px 16px;
-      font-weight: 600;
-      z-index: 1000;
-    }
-    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
-    img { max-width: 100%; height: auto; display: block; }
-
-    .container {
-      width: 100%;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      display: flex; align-items: center; justify-content: space-between; height: 72px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-    .logo img {
-      height: 46px;
-      width: 46px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    nav { display: flex; align-items: center; gap: 28px; }
-    nav a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
-    nav a:hover { color: var(--primary); }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 14px 28px; font-weight: 600; font-size: 1rem;
-      border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s;
-      text-align: center;
-    }
-    .btn-primary {
-      background: var(--accent); color: var(--primary-dark);
-      box-shadow: 0 4px 14px rgba(184, 144, 26, 0.30);
-    }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent; color: var(--primary);
-      border: 2px solid var(--primary);
-    }
-    .btn-outline:hover { background: var(--primary); color: white; }
-    .final-cta .btn-outline { color: white; border-color: rgba(255,255,255,0.75); }
-    .final-cta .btn-outline:hover { background: white; color: var(--primary); }
-    .btn-secondary {
-      background: white; color: var(--primary);
-      border: 2px solid var(--primary);
-    }
-    .btn-secondary:hover { background: var(--primary); color: white; }
-    .btn-sm { padding: 10px 20px; font-size: 0.9rem; }
-
-    /* Hero */
-    .hero {
-      background: #FFFFFF;
-      color: var(--primary);
-      padding: 88px 0 96px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero::before {
-      content: '';
-      position: absolute; top: 0; left: 0; bottom: 0; width: 14px;
-      background: var(--primary);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 60px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-badge {
-      display: inline-block; color: var(--accent);
-      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: clamp(2.4rem, 5vw, 3.4rem);
-      font-weight: 800; line-height: 1.1;
-      letter-spacing: -0.03em; margin-bottom: 0; color: var(--primary);
-    }
-    .hero h1::after {
-      content: ''; display: block; width: 64px; height: 4px;
-      background: var(--accent); margin: 22px 0 22px;
-    }
-    .hero h1 .highlight { color: var(--accent); }
-    .hero-sub {
-      font-size: 1.18rem; color: var(--slate); max-width: 520px;
-      margin-bottom: 32px; line-height: 1.55;
-    }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
-    .hero-guarantee {
-      font-size: 0.95rem; color: var(--slate);
-      display: flex; align-items: center; gap: 8px;
-    }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      background: var(--primary); color: white;
-      border-radius: var(--radius); padding: 28px 18px;
-      box-shadow: var(--shadow-lg);
-    }
-    .stat { text-align: center; }
-    .stat-value { font-size: 1.75rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
-    .stat-label { font-size: 0.82rem; opacity: 0.85; margin-top: 4px; }
-
-    /* Trust bar */
-    .trust-bar {
-      background: white; border-bottom: 1px solid var(--border); padding: 18px 0;
-    }
-    .trust-bar-inner {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 32px;
-      font-size: 0.9rem; color: var(--text-muted); font-weight: 500;
-    }
-    .trust-item { display: flex; align-items: center; gap: 8px; }
-    .trust-item svg { color: var(--accent); flex-shrink: 0; }
-
-    /* Sections common */
-    section { padding: 80px 0; }
-    .section-label {
-      display: inline-block; font-size: 0.8rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: clamp(1.9rem, 4vw, 2.55rem); font-weight: 800;
-      line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 16px; color: var(--primary);
-    }
-    .section-sub {
-      font-size: 1.12rem; color: var(--text-muted); max-width: 640px; margin-bottom: 48px;
-    }
-    .text-center { text-align: center; }
-    .text-center .section-sub { margin-left: auto; margin-right: auto; }
-
-    /* Benefits */
-    .benefits { background: white; }
-    .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .benefit-card {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 32px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .benefit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .benefit-card h3 {
-      font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--primary);
-    }
-    .benefit-card p { color: var(--text-muted); font-size: 1rem; }
-
-    /* Pain points */
-    .concerns { background: var(--bg-alt); }
-    .concerns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .concern-card {
-      background: white; border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: var(--radius); padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .concern-q {
-      font-size: 1.12rem; font-weight: 800; line-height: 1.3;
-      color: var(--primary); margin-bottom: 12px; letter-spacing: -0.01em;
-    }
-    .concern-a { font-size: 0.98rem; color: var(--text-muted); line-height: 1.6; }
-    .concern-a strong { color: var(--primary); }
-    .concerns-cta { text-align: center; margin-top: 40px; }
-    .short-wrap { max-width: 320px; margin: 48px auto 0; text-align: center; }
-    .short-wrap p { font-weight: 700; color: var(--primary); margin-bottom: 14px; }
-    .short-frame {
-      position: relative; width: 100%; aspect-ratio: 9 / 16;
-      border-radius: 14px; overflow: hidden;
-      border: 3px solid var(--accent); box-shadow: var(--shadow-lg);
-    }
-    .short-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-    /* Process */
-    .process { background: var(--bg-alt); }
-    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .step {
-      background: white; border-radius: var(--radius); padding: 28px 20px;
-      box-shadow: var(--shadow); text-align: center;
-    }
-    .step-number {
-      width: 40px; height: 40px; background: var(--accent); color: var(--primary-dark);
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.1rem; margin: 0 auto 16px;
-    }
-    .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
-    .step p { font-size: 0.93rem; color: var(--text-muted); }
-
-    /* Who it's for */
-    .who { background: white; }
-    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .who-card {
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 36px;
-      background: var(--bg);
-    }
-    .who-card h3 {
-      font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 16px;
-    }
-    .who-card ul { list-style: none; }
-    .who-card li {
-      padding: 8px 0; padding-left: 28px; position: relative; color: var(--text-muted);
-    }
-    .who-card li::before {
-      content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-    }
-
-    /* Story / About */
-    .story { background: var(--bg-alt); }
-    .story-grid {
-      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center;
-    }
-    .story-photo {
-      border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg);
-    }
-    .story-photo img { width: 100%; height: auto; display: block; }
-    .story-content .section-title { margin-bottom: 20px; }
-    .story-content p {
-      color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; line-height: 1.65;
-    }
-
-    /* Testimonials */
-    .proof { background: white; }
-    .testimonials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .testimonial {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 32px; position: relative;
-    }
-    .testimonial::before {
-      content: '"';
-      font-family: 'Inter', system-ui, sans-serif; font-weight: 800;
-      font-size: 4.5rem; color: var(--accent); opacity: 0.25;
-      position: absolute; top: 8px; left: 20px; line-height: 1;
-    }
-    .testimonial-body {
-      position: relative; z-index: 1;
-      font-size: 1.05rem; color: var(--text); margin-bottom: 24px; line-height: 1.65;
-    }
-    .testimonial-author { display: flex; align-items: center; gap: 14px; }
-    .author-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--primary); color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
-    }
-    .author-info strong { display: block; font-weight: 600; color: var(--primary); }
-    .author-info span { font-size: 0.9rem; color: var(--text-muted); }
-
-    /* Difference */
-    .difference {
-      background: var(--primary);
-      color: white;
-    }
-    .difference .section-title { color: white; }
-    .difference .section-sub { color: rgba(255,255,255,0.85); }
-    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .diff-item {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: var(--radius); padding: 28px 24px;
-    }
-    .diff-item h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--accent); }
-    .diff-item p { font-size: 0.95rem; opacity: 0.9; line-height: 1.55; }
-
-    /* Specialized VA Services */
-    .specialized { background: var(--bg-alt); }
-    .specialized-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .specialized-card {
-      background: white; border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: var(--radius); padding: 30px 26px;
-      box-shadow: var(--shadow);
-      display: flex; flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .specialized-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-    .specialized-tag {
-      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
-    }
-    .specialized-card h3 {
-      font-size: 1.2rem; font-weight: 800; color: var(--primary);
-      margin-bottom: 12px; line-height: 1.25;
-    }
-    .specialized-card p {
-      font-size: 0.96rem; color: var(--text-muted); line-height: 1.6;
-      margin-bottom: 20px; flex-grow: 1;
-    }
-    .specialized-meta {
-      font-size: 0.88rem; font-weight: 600; color: var(--primary);
-      margin-bottom: 16px;
-    }
-
-    /* Pricing */
-    .pricing { background: white; }
-    .pricing-card {
-      max-width: 480px; margin: 0 auto;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 16px; padding: 40px; text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .pricing-card .price {
-      font-size: 3rem; font-weight: 800; color: var(--primary); line-height: 1;
-      margin: 12px 0 8px;
-    }
-    .pricing-card .price span { font-size: 1.2rem; font-weight: 600; color: var(--text-muted); }
-    .pricing-features {
-      list-style: none; text-align: left; margin: 28px 0;
-    }
-    .pricing-features li {
-      padding: 10px 0; padding-left: 28px; position: relative;
-      color: var(--text-muted); border-bottom: 1px solid var(--border);
-    }
-    .pricing-features li:last-child { border-bottom: none; }
-    .pricing-features li::before {
-      content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
-    }
-
-    /* FAQ */
-    .faq { background: var(--bg-alt); }
-    .faq-list { max-width: 720px; margin: 0 auto; }
-    .faq-item {
-      background: white; border: 1px solid var(--border);
-      border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
-    }
-    .faq-question {
-      width: 100%; background: none; border: none; padding: 20px 24px;
-      font-size: 1.05rem; font-weight: 600; color: var(--primary);
-      text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-      font-family: inherit;
-    }
-    .faq-icon { font-size: 1.3rem; color: var(--accent); transition: transform 0.2s; }
-    .faq-item.open .faq-icon { transform: rotate(45deg); }
-    .faq-answer {
-      display: none; padding: 0 24px 20px; color: var(--text-muted); line-height: 1.6;
-    }
-    .faq-item.open .faq-answer { display: block; }
-
-    /* Final CTA */
-    .final-cta {
-      background: var(--primary);
-      color: white; text-align: center; padding: 88px 0;
-    }
-    .final-cta h2 {
-      font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.025em;
-      font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px;
-    }
-    .final-cta p {
-      font-size: 1.15rem; opacity: 0.9; max-width: 520px; margin: 0 auto 32px;
-    }
-    .final-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-
-    /* Footer */
-    footer {
-      background: var(--primary-dark); color: rgba(255,255,255,0.85); padding: 48px 0 28px;
-    }
-    .footer-inner {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; margin-bottom: 32px;
-    }
-    .footer-brand {
-      font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 1.3rem; color: white; margin-bottom: 8px;
-    }
-    .footer-brand + p { font-size: 0.95rem; max-width: 260px; opacity: 0.8; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
-    .footer-links a { color: rgba(255,255,255,0.85); font-size: 0.95rem; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;
-      text-align: center; font-size: 0.85rem; opacity: 0.7;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .benefits-grid, .testimonials, .who-grid, .story-grid, .concerns-grid, .specialized-grid { grid-template-columns: 1fr; }
-      .process-steps { grid-template-columns: 1fr 1fr; }
-      .diff-grid { grid-template-columns: 1fr; }
-      nav { display: none; }
-      .story-photo { order: -1; }
-    }
-    @media (max-width: 600px) {
-      .hero { padding: 60px 0 70px; }
-      .hero::before { width: 8px; }
-      .process-steps { grid-template-columns: 1fr; }
-      .hero-stats { grid-template-columns: 1fr; }
-      section { padding: 60px 0; }
-    }
-  </style>
   <!-- OpenGraph Social & Search Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)" />
@@ -472,7 +30,7 @@
   <meta name="twitter:description" content="One carefully matched virtual assistant from the Philippines, managed with an American eye. Flat $10/hr. 6-10 day search. 7-day replacement guarantee." />
   <meta name="twitter:image" content="https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png" />
 
-  <!-- JSON-LD Structured Data for AI & Search Engines -->
+  <!-- JSON-LD Structured Data for Search Engines -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -484,7 +42,7 @@
         "url": "https://ewcvirtueassist.com/",
         "logo": "https://ewcvirtueassist.com/ewc-brand-logo.png",
         "image": "https://ewcvirtueassist.com/EWC_Virtue_Assist_Logo.png",
-        "description": "EWC Virtue Assist connects small businesses with dedicated, live video-vetted Filipino virtual assistants at $10/hr all inclusive, with no other fees, a 10 hr/week minimum, any time zone, and a 7-day replacement guarantee.",
+        "description": "EWC Virtue Assist connects US and Canadian small business owners with dedicated, live video-vetted Filipino virtual assistants at $10/hr all inclusive, with zero placement fees, a 10 hr/week minimum, any time zone, and a 7-day replacement guarantee.",
         "email": "ewcvirtueassist@gmail.com",
         "priceRange": "$10/hr",
         "founder": {
@@ -505,7 +63,7 @@
         "@id": "https://ewcvirtueassist.com/#webpage",
         "url": "https://ewcvirtueassist.com/",
         "name": "EWC Virtue Assist | Filipino Virtual Assistants ($10/hr)",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-31",
         "about": {
           "@id": "https://ewcvirtueassist.com/#organization"
         }
@@ -539,114 +97,58 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How much does a virtual assistant from EWC Virtue Assist cost?",
+            "name": "How do you check English skills and vet candidates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The rate is $10/hr all inclusive, with no other fees. The minimum is 10 hours per week, and assistants can work any time zone. Payroll is handled by us."
+              "text": "George meets every candidate one on one on a live video interview of about an hour before you ever see a profile. We test spoken and written English, verify work references, and complete a 4-point screen-share tech check before placement."
             }
           },
           {
             "@type": "Question",
-            "name": "How are your virtual assistants in the Philippines vetted?",
+            "name": "How does the 7-day replacement guarantee work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Founders George and Caroline personally interview every candidate in the Philippines on a live video session before recommending them, verifying internet speed, backup power, computer setup, credentials, and work references. Most custom matches take 6 to 10 days."
+              "text": "Every placement includes a 7-day replacement guarantee at no extra fee. If the fit is not right or reliability issues appear, tell us and we search for a replacement within 7 days."
             }
           },
           {
             "@type": "Question",
-            "name": "Is there a minimum number of hours, and what hours can the assistant work?",
+            "name": "How are VA bonuses and raises protected in the contract?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The minimum is 10 hours per week. Our assistants are flexible and can cover US business hours or other times, wherever the client is in the world."
+              "text": "100% of any client bonuses or raises pass straight through to your virtual assistant. That promise is written directly into our Master Services Agreement (MSA). Our NDA covers confidentiality only."
             }
           },
           {
             "@type": "Question",
-            "name": "How does EWC Virtue Assist check English skills?",
+            "name": "What internet speed and backup power do you require?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "George meets each candidate one on one on a Google Meet call of about an hour, testing both conversational and written English before a client sees a profile."
+              "text": "Every candidate passes a live screen-share tech check confirming computer specs, at least 100 Mbps down and 20 Mbps up on fast.com, verified backup power for outages, and a quiet, private workspace."
             }
           },
           {
             "@type": "Question",
-            "name": "How does EWC Virtue Assist protect client business data?",
+            "name": "How long does it take to match and start?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every assistant works from a private, non-shared workspace on their own computer running Windows 11 Pro with BitLocker disk encryption, signs a confidentiality agreement, and has the computer confirmed live on a screen share before placement."
+              "text": "Most custom matches take 6 to 10 days because we search, interview, and run our live 1-hour tech check before presenting a candidate. You get one dedicated assistant, not a shared pool."
             }
           },
           {
             "@type": "Question",
-            "name": "What if the virtual assistant fit isn't right?",
+            "name": "Can I start at 10 hours a week instead of full-time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every placement includes a 7-day replacement guarantee at no extra cost."
+              "text": "Yes. Our starter pilot minimum is 10 hours per week ($433/month at a flat $10/hr all inclusive, with zero placement fees). You can stay at 10 hours or step up to 20 or 40 hours when your workload grows."
             }
           },
           {
             "@type": "Question",
-            "name": "What tasks can an EWC Virtue Assist virtual assistant handle?",
+            "name": "What tasks can my virtual assistant handle?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We match dedicated Filipino virtual assistants for executive administration, email and calendar management, bookkeeping and billing (QuickBooks and Xero), operations and back-office support for engineering, lighting, building, and interior design firms, real estate transaction coordination, customer service, data entry, social media management, and AI operations support."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will I get one dedicated assistant, or a shared pool?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One dedicated person. You get one assistant who becomes part of your team, not a rotating pool of freelancers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I choose a male or female assistant?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We weigh skill level, experience, personality, and your preference for a male or female assistant when we match you."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How is this different from hiring a freelancer myself?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Hiring alone means doing the search, the vetting, the payroll, and any replacement yourself. With EWC Virtue Assist we do the search, verify the person live on video, run payroll and the employment side, and replace the assistant within 7 days if the fit is not right. You direct the daily work."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are there placement fees or hidden costs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The rate is $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and coverage for any time zone."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How quickly can my assistant start?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Most custom matches take 6 to 10 days because we search, interview, and verify before you hear a name. If you need someone the same day or within 48 hours, we are probably not the right fit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What about cultural or communication misunderstandings?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "George (American, living in the Philippines since 2010) and Caroline (Filipina) handle sensitive cultural and language moments so small issues never become big ones."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can you place a senior specialist, like a CPA or licensed engineer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "That is not our sweet spot. We place assistants for bookkeeping and billing, executive administration, operations and back-office support, real estate transaction coordination, customer service, data entry, social media, and AI operations. If you need a licensed specialist, we will tell you honestly."
+              "text": "We match dedicated Filipino virtual assistants across 7 core back-office roles: bookkeeping, accounting support, executive admin, admin assistance, data entry, customer service, and data reporting. You direct the daily work and keep final review."
             }
           }
         ]
@@ -655,588 +157,612 @@
   }
   </script>
 
+  <style>
+    :root {
+      --ink: #0F261F;
+      --ink-deep: #0B1D17;
+      --muted: #3F554D;
+      --bg-light: #FAF9F5;
+      --bg-mist: #F0F3F0;
+      --border: #DCE2DC;
+      --header-bg: rgba(250, 249, 245, 0.94);
+      --hero-bg-color: #0D241E;
+      --hero-image: url('/images/hero-glass-emerald-gold.jpg');
+      --hero-scrim: linear-gradient(90deg, rgba(13, 36, 30, 0.94) 0%, rgba(13, 36, 30, 0.80) 44%, rgba(13, 36, 30, 0.18) 74%, rgba(13, 36, 30, 0.12) 100%);
+      --hero-scrim-mobile: linear-gradient(180deg, rgba(13, 36, 30, 0.90) 0%, rgba(13, 36, 30, 0.80) 60%, rgba(13, 36, 30, 0.94) 100%);
+      --strip-bg: rgba(11, 29, 23, 0.68);
+      --dark-bg: radial-gradient(900px 520px at 85% 20%, rgba(39, 130, 104, 0.26), transparent 70%), linear-gradient(180deg, #0D241E 0%, #123128 100%);
+      --footer-bg: #091A15;
+      --card-featured: linear-gradient(145deg, #175A4A 0%, #103F34 55%, #0B241E 100%);
+      --card-featured-border: rgba(212, 174, 58, 0.42);
+      --float-card-bg: linear-gradient(145deg, rgba(23, 90, 74, 0.92) 0%, rgba(11, 36, 30, 0.96) 100%);
+      --road-featured: linear-gradient(145deg, rgba(27, 102, 84, 0.82) 0%, rgba(13, 36, 30, 0.92) 100%);
+      --closing-bg: radial-gradient(700px 420px at 88% 15%, rgba(212, 174, 58, 0.18), transparent 65%), linear-gradient(135deg, #174D3F 0%, #0D241E 100%);
+      --label-light-bg: #0F6B57;
+      --label-dark-bg: #E0BF56;
+      --stat-accent: #0F6B57;
+      --icon-bg: rgba(212, 174, 58, 0.16);
+      --icon-color: #E0BF56;
+      --dot-color: #D4AE3A;
+      --link-accent: #147A63;
+      --gold: #B8901A;
+      --gold-bright: #D4AE3A;
+      --shadow-soft: 0 12px 36px rgba(13, 36, 30, 0.08);
+      --shadow-strong: 0 24px 60px rgba(11, 29, 23, 0.26);
+      --hairline: rgba(15, 38, 31, 0.18);
+      --radius: 16px;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg-light);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink-deep);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 600;
+      z-index: 200;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 6px; }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--label-light-bg);
+      display: inline-block;
+    }
+    .label-light { color: var(--label-dark-bg); }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border-radius: 10px; font-weight: 600; font-size: 0.96rem;
+      line-height: 1.2; cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AE3A 0%, #B8901A 100%);
+      color: #16120B;
+      box-shadow: 0 10px 26px rgba(184, 144, 26, 0.30);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #E2C056 0%, #C49B21 100%);
+      box-shadow: 0 14px 30px rgba(184, 144, 26, 0.40);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.44); }
+    .btn-outline-dark { background: #FFFFFF; color: var(--ink); border-color: var(--border); }
+    .btn-outline-dark:hover { border-color: var(--ink); background: var(--bg-mist); }
+    .btn-sm { padding: 10px 18px; font-size: 0.88rem; border-radius: 8px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 120;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; color: var(--ink); letter-spacing: -0.02em; flex-shrink: 0; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
+    .desktop-nav { display: flex; align-items: center; gap: 28px; }
+    .desktop-nav a:not(.btn) { font-size: 0.92rem; font-weight: 500; color: var(--muted); transition: color 0.18s ease; }
+    .desktop-nav a:not(.btn):hover { color: var(--ink); }
+    .menu-btn { display: none; width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--border); background: #FFFFFF; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
+    .mobile-nav { display: none; background: var(--bg-light); border-top: 1px solid var(--border); padding: 16px 28px 24px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a:not(.btn) { display: block; padding: 12px 0; font-size: 0.98rem; font-weight: 500; color: var(--ink); border-bottom: 1px solid var(--bg-mist); }
+    .mobile-nav .btn { width: 100%; margin-top: 16px; }
+
+    /* Sections */
+    .section { padding: 104px 0; }
+    .section-light { background: var(--bg-light); color: var(--ink); }
+    .section-mist { background: var(--bg-mist); color: var(--ink); }
+    .section-dark { background: var(--dark-bg); color: #FFFFFF; }
+    .section-title { font-size: clamp(2.1rem, 4.2vw, 3.25rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.035em; margin-top: 12px; }
+    .section-lede { font-size: 1.08rem; line-height: 1.6; color: var(--muted); margin-top: 18px; max-width: 560px; }
+    .section-dark .section-lede { color: rgba(255, 255, 255, 0.80); }
+    .center-head { text-align: center; max-width: 660px; margin: 0 auto 56px; }
+    .center-head .section-lede { margin-left: auto; margin-right: auto; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background-color: var(--hero-bg-color);
+      color: #FFFFFF;
+      overflow: hidden;
+      min-height: 680px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: var(--hero-scrim), var(--hero-image);
+      background-size: cover;
+      background-position: right center;
+      pointer-events: none;
+    }
+    .hero-body { position: relative; z-index: 2; padding: 108px 0 72px; }
+    .hero-content { max-width: 670px; }
+    .hero h1 { font-size: clamp(2.55rem, 4.9vw, 3.95rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; margin-top: 20px; color: #FFFFFF; }
+    .hero-sub { font-size: 1.14rem; line-height: 1.58; color: rgba(255, 255, 255, 0.82); margin-top: 24px; max-width: 530px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
+    .hero-note { margin-top: 16px; font-size: 0.86rem; color: rgba(255, 255, 255, 0.68); }
+    .hero-strip { position: relative; z-index: 2; border-top: 1px solid rgba(255, 255, 255, 0.12); background: var(--strip-bg); backdrop-filter: blur(12px); }
+    .hero-strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 26px 0; }
+    .strip-stat strong { display: block; font-size: 1.45rem; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em; line-height: 1.15; }
+    .strip-stat span { display: block; font-size: 0.84rem; color: rgba(255, 255, 255, 0.72); margin-top: 4px; }
+
+    /* Pricing cards */
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 290px;
+      box-shadow: var(--shadow-soft);
+    }
+    .card-featured {
+      background: var(--card-featured);
+      color: #FFFFFF;
+      border-color: var(--card-featured-border);
+      box-shadow: var(--shadow-strong);
+    }
+    .card-featured .label { color: var(--label-dark-bg); }
+    .card-price { font-size: clamp(2.4rem, 3.6vw, 3.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin-top: 42px; }
+    .card-price small { font-size: 1rem; font-weight: 500; opacity: 0.74; margin-left: 4px; letter-spacing: 0; }
+    .card-desc { font-size: 0.96rem; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+    .card-featured .card-desc { color: rgba(255, 255, 255, 0.84); }
+
+    /* Split layouts */
+    .split-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 64px; align-items: center; }
+    .split-grid.flip { grid-template-columns: 0.92fr 1.08fr; }
+    .photo-wrap { position: relative; }
+    .photo-frame { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-strong); background: var(--bg-mist); aspect-ratio: 4 / 5; }
+    .photo-frame.landscape { aspect-ratio: 4 / 3; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-va img { object-position: 50% 38%; }
+    .photo-founders img { object-position: 50% 45%; }
+
+    .float-glass-card {
+      position: absolute; left: 22px; bottom: 22px; max-width: 270px;
+      background: var(--float-card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--card-featured-border);
+      border-radius: 14px; padding: 18px 22px; color: #FFFFFF;
+      box-shadow: var(--shadow-strong);
+    }
+    .float-glass-card .big { font-size: 2.25rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+    .float-glass-card .big small { font-size: 0.96rem; font-weight: 500; color: var(--label-dark-bg); margin-left: 4px; letter-spacing: 0; }
+    .float-glass-card p { font-size: 0.86rem; color: rgba(255, 255, 255, 0.86); margin-top: 6px; }
+
+    .roles-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .role-chip { font-size: 0.86rem; font-weight: 500; color: var(--ink); background: var(--bg-mist); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; }
+    .hairline-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+    .hairline-item { border-top: 1px solid var(--hairline); padding-top: 18px; }
+    .hairline-item h3 { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+    .hairline-item p { font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
+    .hairline-stat { font-size: clamp(2.15rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); margin: 8px 0 6px; }
+    .hairline-stat small { font-size: 1.02rem; font-weight: 500; margin-left: 3px; letter-spacing: 0; color: var(--muted); }
+    .hairline-stat.accent, .hairline-stat.accent small { color: var(--stat-accent); }
+    .inline-links-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+    .text-link { font-size: 0.92rem; font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--link-accent); padding-bottom: 2px; transition: color 0.18s ease; }
+    .text-link:hover { color: var(--stat-accent); }
+
+    /* Vetting tiles */
+    .checks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
+    .check-tile { background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 20px; backdrop-filter: blur(8px); }
+    .check-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--icon-bg); color: var(--icon-color); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .check-tile h3 { font-size: 0.98rem; font-weight: 600; color: #FFFFFF; margin-bottom: 4px; }
+    .check-tile p { font-size: 0.86rem; color: rgba(255, 255, 255, 0.74); line-height: 1.45; }
+
+    /* Roadmap */
+    .timeline-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; margin-top: 48px; padding-top: 30px; }
+    .timeline-rail::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: rgba(255, 255, 255, 0.22); }
+    .road-card { position: relative; background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius); padding: 32px 28px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; }
+    .road-card::before { content: ''; position: absolute; left: 28px; top: -30px; width: 11px; height: 11px; border-radius: 50%; background: var(--dot-color); box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.10); }
+    .road-card.featured { background: var(--road-featured); border-color: var(--card-featured-border); box-shadow: var(--shadow-strong); }
+    .road-card h3 { font-size: 1.3rem; font-weight: 600; color: #FFFFFF; margin-top: 14px; letter-spacing: -0.02em; }
+    .road-card p { font-size: 0.94rem; color: rgba(255, 255, 255, 0.80); margin-top: 24px; line-height: 1.5; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    details.faq-item { border-bottom: 1px solid var(--border); padding: 6px 0; }
+    details.faq-item:first-of-type { border-top: 1px solid var(--border); }
+    details.faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--label-light-bg); font-size: 1.15rem; font-weight: 500; flex-shrink: 0; transition: transform 0.2s ease, background 0.2s ease; }
+    details.faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--bg-mist); }
+    .faq-body { padding: 0 36px 22px 0; font-size: 0.97rem; color: var(--muted); line-height: 1.65; }
+    .resources-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 48px; }
+
+    /* Closing CTA */
+    .closing-section { padding: 0 0 104px; background: var(--bg-light); }
+    .closing-card {
+      background: var(--closing-bg);
+      border-radius: 22px; padding: 64px 52px; color: #FFFFFF;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 40px;
+      box-shadow: var(--shadow-strong);
+    }
+    .closing-card h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; margin-top: 10px; max-width: 540px; }
+    .closing-card p { color: rgba(255, 255, 255, 0.80); font-size: 1.02rem; margin-top: 14px; max-width: 500px; }
+    .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: flex-end; }
+
+    /* Footer */
+    footer { background: var(--footer-bg); color: rgba(255, 255, 255, 0.80); padding: 56px 0 32px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 36px; margin-bottom: 36px; }
+    .footer-brand { font-weight: 700; font-size: 1.2rem; color: #FFFFFF; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .footer-brand + p { font-size: 0.92rem; color: rgba(255, 255, 255, 0.68); max-width: 260px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px 24px; max-width: 720px; align-items: center; }
+    .footer-links a { font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); transition: color 0.18s ease; }
+    .footer-links a:hover { color: var(--gold-bright); }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.10); padding-top: 24px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.58); text-align: center; }
+
+    @media (max-width: 960px) {
+      .desktop-nav { display: none; }
+      .menu-btn { display: inline-flex; }
+      .split-grid, .split-grid.flip { grid-template-columns: 1fr; gap: 44px; }
+      .photo-wrap.order-first-mobile { order: -1; }
+      .cards-3, .timeline-rail { grid-template-columns: 1fr; }
+      .timeline-rail::before, .road-card::before { display: none; }
+      .timeline-rail { padding-top: 0; }
+      .hero-strip-grid { grid-template-columns: repeat(2, 1fr); }
+      .closing-card { grid-template-columns: 1fr; padding: 44px 28px; }
+      .closing-actions { justify-content: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .section { padding: 72px 0; }
+      .hero { min-height: auto; }
+      .hero-bg { background-image: var(--hero-scrim-mobile), var(--hero-image); background-position: center bottom; }
+      .hero-body { padding: 72px 0 56px; }
+      .hero-actions .btn, .closing-actions .btn, .resources-row .btn { width: 100%; }
+      .hero-strip-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .checks-grid, .hairline-row { grid-template-columns: 1fr; }
+      .float-glass-card { left: 14px; bottom: 14px; right: 14px; max-width: none; }
+      .closing-section { padding-bottom: 72px; }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- HEADER -->
   <header>
     <div class="container header-inner">
-      <a href="/" class="logo">
-        <img src="/EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" />
+      <a href="/" class="brand">
+        <img src="/EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" width="40" height="40" />
         <span>EWC Virtue Assist</span>
       </a>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#concerns">Common Concerns</a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#pricing">Pricing</a>
+        <a href="#services">Roles</a>
+        <a href="#vetting">Vetting</a>
         <a href="#how">How It Works</a>
-        <a href="#why">Why Us</a>
-        <a href="#clients">Clients</a>
         <a href="#faq">FAQ</a>
-        <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary btn-sm" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book Free Call</a>
+        <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-gold btn-sm" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book Free Call</a>
       </nav>
+      <button type="button" class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileNav(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+      <a href="#services" onclick="closeMobileNav()">Roles</a>
+      <a href="#vetting" onclick="closeMobileNav()">Vetting</a>
+      <a href="#how" onclick="closeMobileNav()">How It Works</a>
+      <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+      <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-gold btn-sm" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book Free Call</a>
     </div>
   </header>
 
   <main id="main-content">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-badge">
-            Virtual assistants from the Philippines • Managed with an American eye
-          </div>
-          <h1>A virtual assistant who <span class="highlight">fits your business</span>, not just your job post.</h1>
-          <p class="hero-sub">
-            We match each client with one hand-picked assistant and manage the relationship with cultural insight and real accountability. Some of our assistants have been with us since 2018.
-          </p>
-          <div class="hero-ctas">
-            <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free Intro Call</a>
-            <a href="mailto:ewcvirtueassist@gmail.com?subject=I%20need%20a%20virtual%20assistant" class="btn btn-outline">Tell Us What You Need</a>
-          </div>
-          <p class="hero-guarantee">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            <strong>7-day replacement guarantee</strong> if the fit isn’t right. No questions asked.
-          </p>
-        </div>
-        <div class="hero-stats">
-          <div class="stat">
-            <div class="stat-value">$10/hr</div>
-            <div class="stat-label">Flat client rate (2026)</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">6–10</div>
-            <div class="stat-label">Days to match</div>
-          </div>
-          <div class="stat">
-            <div class="stat-value">7 days</div>
-            <div class="stat-label">Replacement if needed</div>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-body">
+        <div class="container">
+          <div class="hero-content">
+            <span class="label label-light">US and Canadian Business Owners</span>
+            <h1>Flat $10/hr Filipino VAs.<br>Managed on both sides.</h1>
+            <p class="hero-sub">Start at 10 hours a week ($433/mo) with zero placement fees, a 1-hour live tech check, and a 7-day replacement guarantee.</p>
+            <div class="hero-actions">
+              <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-gold" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
+              <a href="/ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-glass">View 8-Page Pilot PDF</a>
+            </div>
+            <p class="hero-note">Booking calendar is for US and Canadian business owners only.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- TRUST BAR -->
-  <div class="trust-bar">
-    <div class="container trust-bar-inner">
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-        300+ assistants placed since 2018
-      </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-        Hand-matched, not algorithm-matched
-      </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-        Live video verification before placement
-      </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-        American leadership + Filipino insight
-      </div>
-      <div class="trust-item">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-        Clients with us 5+ years
-      </div>
-    </div>
-  </div>
-
-  <!-- COMMON CONCERNS (pain points) -->
-  <section class="concerns" id="concerns">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">Honest Talk</div>
-        <h2 class="section-title">The worries we hear before every first call</h2>
-        <p class="section-sub">
-          Hiring a Filipino virtual assistant is a big step. These are the concerns business owners raise most, and what we do about each one.
-        </p>
-      </div>
-      <div class="concerns-grid">
-        <div class="concern-card">
-          <h3 class="concern-q">“Will their English be good enough for my clients?”</h3>
-          <p class="concern-a">George meets every candidate one on one on a live video call of about an hour. We test <strong>spoken and written English</strong> before you ever hear a name.</p>
-        </div>
-        <div class="concern-card">
-          <h3 class="concern-q">“Is my business data safe?”</h3>
-          <p class="concern-a">Each assistant works from a <strong>private, non-shared workspace</strong> on a Windows 11 Pro computer with BitLocker encryption, and signs a confidentiality agreement. We confirm the setup live on a screen share.</p>
-        </div>
-        <div class="concern-card">
-          <h3 class="concern-q">“What if their internet or power goes down?”</h3>
-          <p class="concern-a">We check <strong>internet speed and backup power</strong> on the live video session before placement. If outages become a pattern, we replace the assistant.</p>
-        </div>
-        <div class="concern-card">
-          <h3 class="concern-q">“Will they be online when I need them?”</h3>
-          <p class="concern-a">Tell us your hours. Assistants can work <strong>US business hours or other times</strong>, wherever you are in the world. We settle the schedule on the intro call.</p>
-        </div>
-        <div class="concern-card">
-          <h3 class="concern-q">“What about cultural and language misunderstandings?”</h3>
-          <p class="concern-a">George (American, in the Philippines since 2010) and Caroline (Filipina) <strong>handle the sensitive moments</strong>, so small misunderstandings never turn into big problems.</p>
-        </div>
-        <div class="concern-card">
-          <h3 class="concern-q">“What if it just isn’t a good fit?”</h3>
-          <p class="concern-a">Tell us at any time. We find you a replacement <strong>within 7 days</strong>. Hiring alone means doing the search, vetting, payroll, and replacement yourself. Here we handle it for $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and any time zone.</p>
-        </div>
-      </div>
-      <div class="short-wrap">
-        <p>Watch a quick answer</p>
-        <div class="short-frame">
-          <iframe
-            src="https://www.youtube.com/embed/wyM853yaxaU"
-            title="Both Sides of the Hire short: honest talk about hiring Filipino VAs"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
-      </div>
-      <div class="concerns-cta">
-        <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Ask Us Your Questions on a Free Call</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="benefits" id="why">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">People First. Software Second.</div>
-        <h2 class="section-title">Why businesses choose EWC Virtue Assist</h2>
-        <p class="section-sub">
-          Plenty of agencies send you a stack of résumés. We pick one person for you based on skill, experience, personality, and the working style you prefer.
-        </p>
-      </div>
-      <div class="benefits-grid">
-        <div class="benefit-card">
-          <h3>Matched by hand</h3>
-          <p>We weigh skill level, experience, personality, and your preference for a male or female assistant. You get one dedicated person, not a rotating pool, and no algorithm decides who joins your team.</p>
-        </div>
-        <div class="benefit-card">
-          <h3>Verified live, English tested</h3>
-          <p>George meets each candidate one on one on a live video call of about an hour. We test spoken and written English, and check workstation, internet speed, backup power, credentials, and references. Free to you.</p>
-        </div>
-        <div class="benefit-card">
-          <h3>Your data stays protected</h3>
-          <p>Every assistant works from a private, non-shared workspace on their own computer, running Windows 11 Pro with BitLocker disk encryption, and signs a confidentiality agreement. We confirm the computer live on a screen share before placement.</p>
-        </div>
-        <div class="benefit-card">
-          <h3>Works your hours</h3>
-          <p>Tell us when you need coverage. Our assistants are flexible and can work US business hours or other times, wherever you are in the world. The minimum is 10 hours a week.</p>
-        </div>
-        <div class="benefit-card">
-          <h3>Managed with care</h3>
-          <p>Led by George (American, lived in the Philippines since 2010) and Caroline (Filipina). They handle sensitive cultural and language moments so small issues never become big ones.</p>
-        </div>
-        <div class="benefit-card">
-          <h3>Simple, transparent pricing</h3>
-          <p>$10/hr all inclusive, with no other fees. 10 hr/week minimum, any time zone. We run payroll and invoice you for total hours, biweekly or monthly, whichever suits you.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="process" id="how">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">From First Call to First Task</div>
-        <h2 class="section-title">Most searches take 6 to 10 days</h2>
-        <p class="section-sub">Here’s exactly what happens in that time and why clients stay for years.</p>
-      </div>
-      <div class="process-steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>We learn your work</h3>
-          <p>A short call about your tasks, tools, hours, and the kind of person you work well with.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>We search our sources</h3>
-          <p>We find the best-fit candidate and interview them ourselves. No résumé dumps.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>We verify on video</h3>
-          <p>Workstation, computer requirements, credentials, and references checked live before you hear a name.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">4</div>
-          <h3>You meet your assistant</h3>
-          <p>Clear profile with strengths, honest skill gaps, and terms, then a start date.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO IT'S FOR -->
-  <section class="who">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">Is this right for you?</div>
-        <h2 class="section-title">Who we work best with</h2>
-      </div>
-      <div class="who-grid">
-        <div class="who-card">
-          <h3>This is a great fit if you…</h3>
-          <ul>
-            <li>Want one dedicated assistant who becomes part of your team</li>
-            <li>Value long-term relationships over quick, temporary fills</li>
-            <li>Prefer clear, flat pricing with no surprises</li>
-            <li>Want someone who has been live-verified before you meet them</li>
-            <li>Appreciate cultural insight and active management of the relationship</li>
-          </ul>
-        </div>
-        <div class="who-card">
-          <h3>This may not be ideal if you…</h3>
-          <ul>
-            <li>Need a large rotating pool of freelancers</li>
-            <li>Want the absolute lowest possible hourly rate above all else</li>
-            <li>Prefer to manage everything yourself with no support</li>
-            <li>Are looking for same-day or 48-hour placement</li>
-            <li>Need a senior-level specialist, such as a licensed engineer or CPA</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STORY -->
-  <section class="story">
-    <div class="container">
-      <div class="story-grid">
-        <div class="story-photo">
-          <img src="/george-caroline-closeup.webp" alt="George and Caroline, EWC Virtue Assist" width="800" height="800" loading="lazy" />
-        </div>
-        <div class="story-content">
-          <div class="section-label">Our Story</div>
-          <h2 class="section-title">Built on listening first, then matching with care</h2>
-          <p>
-            George started with a small call center in the Philippines in 2014 and formed EWC in 2018. Before that he was a nurse in the US, working in psychiatric care, nursing homes, and hospice.
-          </p>
-          <p>
-            That background shapes how we work: listen first, understand the person and the work, then match with care. Caroline, who is Filipina, helps bridge culture and language so small misunderstandings do not become big ones.
-          </p>
-          <p>
-            If the fit is not right, tell us at any time. We find you a replacement within 7 days. Our clients stay because we work on trust, and some have been with us for over five years.
-          </p>
-          <p>
-            We also share honest talk about hiring VAs on our YouTube channel, <a href="https://www.youtube.com/@BothSidesOfTheHireVA" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Both Sides of the Hire</a>. Watch our latest video:
-          </p>
-          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(10, 31, 68, 0.18);">
-            <iframe
-              src="https://www.youtube.com/embed/hUqGy4EpwPc"
-              title="Both Sides of the Hire: honest talk about hiring Filipino VAs"
-              style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+      <div class="hero-strip">
+        <div class="container">
+          <div class="hero-strip-grid">
+            <div class="strip-stat"><strong class="num">300+</strong><span>Placements since 2018</span></div>
+            <div class="strip-stat"><strong class="num">6 to 10 days</strong><span>Typical custom match</span></div>
+            <div class="strip-stat"><strong class="num">7 days</strong><span>Replacement guarantee</span></div>
+            <div class="strip-stat"><strong class="num">$0</strong><span>Placement or hidden fees</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TESTIMONIALS -->
-  <section class="proof" id="clients">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">Trusted by Growing Businesses</div>
-        <h2 class="section-title">What clients say when they introduce us</h2>
-        <p class="section-sub">Real words from long-term clients. Shared with permission and kept fully anonymous.</p>
-      </div>
-      <div class="testimonials">
-        <div class="testimonial">
-          <p class="testimonial-body">Your assistants have been instrumental to our business, and you’ve been a trusted partner for years.</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">D</div>
-            <div class="author-info">
-              <strong>Demetrios</strong>
-              <span>Head of Operations · Professional services firm</span>
+    <!-- PRICING -->
+    <section class="section section-mist" id="pricing">
+      <div class="container">
+        <div class="center-head">
+          <span class="label">Simple Pricing</span>
+          <h2 class="section-title">Simple, flat pricing.</h2>
+          <p class="section-lede">Built for $400 to $1,600+/mo budgets, zero placement fees.</p>
+        </div>
+        <div class="cards-3">
+          <div class="card">
+            <span class="label">Minimum Seat</span>
+            <div>
+              <p class="card-price num">$433<small>/ month</small></p>
+              <p class="card-desc">10 hrs/week starter pilot. Scale to 20 or 40 hrs/week when ready.</p>
             </div>
           </div>
-        </div>
-        <div class="testimonial">
-          <p class="testimonial-body">I tell colleagues how much your assistants have helped us, and I’m happy to introduce them.</p>
-          <div class="testimonial-author">
-            <div class="author-avatar">L</div>
-            <div class="author-info">
-              <strong>Liset</strong>
-              <span>Marketing Director · Professional services firm</span>
+          <div class="card card-featured">
+            <span class="label">All-Inclusive Rate</span>
+            <div>
+              <p class="card-price num">$10<small>/ hour</small></p>
+              <p class="card-desc">Flat client rate with zero markups and zero placement fees.</p>
+            </div>
+          </div>
+          <div class="card">
+            <span class="label">Protected Start</span>
+            <div>
+              <p class="card-price num">7 days</p>
+              <p class="card-desc">Replacement guarantee built into every placement.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- DIFFERENCE -->
-  <section class="difference">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label" style="color: var(--accent);">Real Work</div>
-        <h2 class="section-title">What your assistant can take off your plate</h2>
-        <p class="section-sub">Tell us the work and we find the person. These are the roles we place.</p>
+    <!-- ROLES -->
+    <section class="section section-light" id="services">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <span class="label">Core Roles</span>
+            <h2 class="section-title">Seven core roles.<br>Clear boundaries.</h2>
+            <p class="section-lede">One dedicated assistant matched to the exact back-office work taking up your week.</p>
+            <div class="roles-pills">
+              <span class="role-chip">Bookkeeping</span>
+              <span class="role-chip">Accounting Support</span>
+              <span class="role-chip">Executive Admin</span>
+              <span class="role-chip">Admin Assistance</span>
+              <span class="role-chip">Data Entry</span>
+              <span class="role-chip">Customer Service</span>
+              <span class="role-chip">Data Reporting</span>
+            </div>
+            <div class="hairline-row">
+              <div class="hairline-item">
+                <h3>VA handles</h3>
+                <p>Daily back-office prep, data entry, document chasing, and routine support.</p>
+              </div>
+              <div class="hairline-item">
+                <h3>Owner keeps</h3>
+                <p>Client calls, final review, and key business decisions.</p>
+              </div>
+            </div>
+            <div class="inline-links-row">
+              <a href="/bookkeeping-payroll-va" class="text-link">Bookkeeping &amp; Payroll VA</a>
+              <a href="/executive-assistant-va" class="text-link">Executive Assistant VA</a>
+              <a href="/real-estate-service-va" class="text-link">Real Estate &amp; Service VA</a>
+            </div>
+          </div>
+          <div class="photo-wrap">
+            <div class="photo-frame photo-va">
+              <img src="/images/filipina-va-roles.jpg" alt="A Filipina virtual assistant working at a bright modern desk with a laptop and notebook" width="864" height="1152" loading="lazy" />
+            </div>
+            <div class="float-glass-card">
+              <p class="big num">7<small>roles</small></p>
+              <p>dedicated back-office support</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="diff-grid">
-        <div class="diff-item">
-          <h3>Bookkeeping and billing</h3>
-          <p><a href="/bookkeeping-payroll-va" class="inline-link">Bookkeeping, billing, and payroll prep</a> in QuickBooks or Xero for small businesses, salons, service studios, and accounting teams.</p>
-        </div>
-        <div class="diff-item">
-          <h3>Executive administration</h3>
-          <p><a href="/executive-assistant-va" class="inline-link">Email, calendar, and scheduling</a> handled, so you can stay on the work only you can do.</p>
-        </div>
-        <div class="diff-item">
-          <h3>Operations and back-office support</h3>
-          <p>Admin, document prep, vendor follow-up, quotes, and spreadsheet tracking for engineering, lighting, building, and interior design firms.</p>
-        </div>
-        <div class="diff-item">
-          <h3>Real estate transaction coordination</h3>
-          <p>Keeping paperwork, CRM updates, and deadlines moving for <a href="/real-estate-service-va" class="inline-link">real estate agents, transaction teams, and service businesses</a>.</p>
-        </div>
-        <div class="diff-item">
-          <h3>Customer service and data entry</h3>
-          <p>Answering your customers and keeping your records current.</p>
-        </div>
-        <div class="diff-item">
-          <h3>Social media and AI operations</h3>
-          <p>Posting, scheduling, and daily support with the AI tools your business uses.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SPECIALIZED VA SERVICES -->
-  <section class="specialized" id="services">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">Specialized VA Services</div>
-        <h2 class="section-title">Explore our dedicated virtual assistant roles</h2>
-        <p class="section-sub">Every role is $10/hr all inclusive (2026 rate), with no other fees, a 10 hr/week minimum, and coverage for any time zone.</p>
+    <!-- VETTING -->
+    <section class="section section-dark" id="vetting">
+      <div class="container">
+        <div class="split-grid">
+          <div>
+            <span class="label label-light">Real Vetting</span>
+            <h2 class="section-title">Four-point live<br>tech check.</h2>
+            <p class="section-lede">300+ placements since 2018. Every VA passes a 1-hour live video interview and screen-share check before you ever meet them.</p>
+            <div class="checks-grid">
+              <div class="check-tile">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                </div>
+                <h3>Computer specs</h3>
+                <p>Checked live on screen share before recommendation.</p>
+              </div>
+              <div class="check-tile">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                </div>
+                <h3>100 down / 20 up Mbps</h3>
+                <p>Minimum speed verified live on fast.com.</p>
+              </div>
+              <div class="check-tile">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3>Backup power</h3>
+                <p>Confirmed ready so local outages do not stall work.</p>
+              </div>
+              <div class="check-tile">
+                <div class="check-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>Private workspace</h3>
+                <p>Quiet, non-shared setup for client confidentiality.</p>
+              </div>
+            </div>
+          </div>
+          <div class="photo-wrap">
+            <div class="photo-frame landscape">
+              <img src="/images/vetting-workspace.jpg" alt="Clean quiet home office desk with laptop, dark notebook, brass tray, mug, desk lamp, and indoor plant" width="1152" height="864" loading="lazy" />
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="specialized-grid">
-        <div class="specialized-card">
-          <div class="specialized-tag">Finance &amp; Accounting</div>
-          <h3>Bookkeeping &amp; Payroll Support VAs</h3>
-          <p>For small business owners, salons, service studios, and accounting teams needing daily bookkeeping, billing, payroll prep, and QuickBooks or Xero support.</p>
-          <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
-          <a href="/bookkeeping-payroll-va" class="btn btn-outline btn-sm">Learn More</a>
-        </div>
-        <div class="specialized-card">
-          <div class="specialized-tag">Admin &amp; Operations</div>
-          <h3>Executive Assistant &amp; Back-Office VAs</h3>
-          <p>For busy US and Canada owners and operations heads in engineering, lighting, building, interior design, and service firms who need steady daily admin support.</p>
-          <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
-          <a href="/executive-assistant-va" class="btn btn-outline btn-sm">Learn More</a>
-        </div>
-        <div class="specialized-card">
-          <div class="specialized-tag">Real Estate &amp; Service</div>
-          <h3>Real Estate &amp; Service Business VAs</h3>
-          <p>For real estate agents, transaction teams, and small service businesses needing transaction coordination, CRM updates, inbox care, and client follow-up.</p>
-          <div class="specialized-meta">$10/hr all inclusive · 10 hr/wk min</div>
-          <a href="/real-estate-service-va" class="btn btn-outline btn-sm">Learn More</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PRICING -->
-  <section class="pricing">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">Simple Pricing</div>
-        <h2 class="section-title">Clear pricing. No surprises.</h2>
-        <p class="section-sub">Hiring alone means doing the search, the vetting, the payroll, and any replacement yourself. Here we handle all of it for one clear hourly rate. See our full <a href="/filipino-va-pricing-guide" class="inline-link">2026 Filipino VA Pricing Guide</a> or <a href="/compare-filipino-va-agencies" class="inline-link">compare EWC vs. OnlineJobs.ph &amp; MyOutDesk</a>.</p>
+    <!-- FOUNDERS / RETENTION -->
+    <section class="section section-mist" id="why">
+      <div class="container">
+        <div class="split-grid flip">
+          <div class="photo-wrap order-first-mobile">
+            <div class="photo-frame photo-founders">
+              <img src="/images/george-caroline-team.jpg" alt="George and Caroline collaborating across a bright wooden office desk with notebooks and a laptop" width="864" height="1152" loading="lazy" />
+            </div>
+          </div>
+          <div>
+            <span class="label">Both Sides of the Hire</span>
+            <h2 class="section-title">Why good VAs<br>stay longer.</h2>
+            <p class="section-lede">George matches US and Canadian owners. Caroline manages on-time Philippine pay and VA care behind the scenes.</p>
+            <div class="hairline-row">
+              <div class="hairline-item">
+                <span class="label">NDA Scope</span>
+                <p class="hairline-stat num">1<small>job</small></p>
+                <p>Confidentiality only.</p>
+              </div>
+              <div class="hairline-item">
+                <span class="label">MSA Guarantee</span>
+                <p class="hairline-stat accent num">100<small>%</small></p>
+                <p>Client bonuses and raises pass-through.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pricing-card">
-        <div class="section-label" style="margin-bottom: 4px;">Flat Client Rate</div>
-        <div class="price">$10 <span>/hr</span></div>
-        <p style="color: var(--text-muted); margin-bottom: 8px;">All inclusive, no other fees. Invoiced biweekly or monthly. Pricing verified <time datetime="2026-12">December 2026</time>.</p>
-        <ul class="pricing-features">
-          <li>Hand-matched virtual assistant from the Philippines</li>
-          <li>$10/hr all inclusive, no placement fees or hidden costs</li>
-          <li>Live video verification of workstation &amp; credentials</li>
-          <li>Payroll &amp; employment handled by EWC</li>
-          <li>10 hr/week minimum, any time zone</li>
-          <li>Ongoing support from George &amp; Caroline</li>
-          <li>7-day replacement if the fit isn’t right</li>
-        </ul>
-        <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" style="width: 100%;" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book Your Free Intro Call</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section class="faq" id="faq">
-    <div class="container">
-      <div class="text-center">
-        <div class="section-label">Common Questions</div>
-        <h2 class="section-title">Everything you need to know</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Who does the assistant work for?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Your assistant works through EWC Virtue Assist. We handle payroll and the employment side, and you direct the daily work.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            What does it cost?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">$10/hr all inclusive, with no other fees. The minimum is 10 hours per week, and your assistant can work any time zone.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Is there a minimum number of hours?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Yes. The minimum is 10 hours per week.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            What hours will my assistant work?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Whatever fits your business. Our assistants are flexible and can cover US business hours or other times, wherever you are in the world. We talk through the schedule on the intro call.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How do I pay?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">We invoice in advance via PayPal, biweekly or monthly based on your scheduled hours (any extra hours are added to the next bill).</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Do you train the assistants?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">We do not. We source and match the best-fit person, then verify their setup and references before placement.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How do we communicate?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Keep it simple. We talk by email and meet face to face on Google Meet or Zoom, whichever you already use. Your assistant joins the same way. You can also use the tools you already work in (Slack, project software, etc.).</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            What if the fit isn’t right?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Tell us at any time. We find you a replacement within 7 days. Our clients stay because we work on trust, and some have been with us for over five years.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How are your virtual assistants in the Philippines vetted?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Founders George and Caroline personally interview every candidate in the Philippines on a live video session before recommending them. We verify their internet speed, backup power, computer setup, credentials, and work references, and most custom matches are ready in 6 to 10 days.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How do you check English skills?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">George meets each candidate one on one on a Google Meet call of about an hour. He tests conversational English by talking with them and written English with a writing test, before you ever hear a name.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How do you protect my business data?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Every assistant works from a private, non-shared workspace on their own computer, running Windows 11 Pro with BitLocker disk encryption. They sign a confidentiality agreement, and we confirm the computer live on a screen share before placement.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            What if my assistant's internet or power goes down?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Before placement we check internet speed and backup power on the live video session. If outages become a pattern, tell us and we find you a replacement within 7 days.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            What tasks can an EWC Virtue Assist virtual assistant handle?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">We match dedicated Filipino virtual assistants for <a href="/executive-assistant-va" class="inline-link">executive administration</a>, email and calendar management, <a href="/bookkeeping-payroll-va" class="inline-link">bookkeeping and billing</a> (QuickBooks and Xero), operations and back-office support for engineering, lighting, building, and interior design firms, <a href="/real-estate-service-va" class="inline-link">real estate transaction coordination</a>, customer service, data entry, social media management, and AI operations support.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Will I get one dedicated assistant, or a shared pool?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">One dedicated person. You get one assistant who becomes part of your team, not a rotating pool of freelancers.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Can I choose a male or female assistant?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Yes. We weigh skill level, experience, personality, and your preference for a male or female assistant when we match you.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How is this different from hiring a freelancer myself?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Hiring alone means doing the search, the vetting, the payroll, and any replacement yourself. With EWC Virtue Assist we do the search, verify the person live on video, run payroll and the employment side, and replace the assistant within 7 days if the fit is not right. You direct the daily work. Read our full <a href="/compare-filipino-va-agencies" class="inline-link">comparison of EWC vs. OnlineJobs.ph and MyOutDesk</a>.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Are there placement fees or hidden costs?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">No. The rate is $10/hr all inclusive, with no other fees, a 10 hr/week minimum, and coverage for any time zone.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            How quickly can my assistant start?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">Most custom matches take 6 to 10 days because we search, interview, and verify before you hear a name. If you need someone the same day or within 48 hours, we are probably not the right fit.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            What about cultural or communication misunderstandings?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">George (American, living in the Philippines since 2010) and Caroline (Filipina) handle sensitive cultural and language moments so small issues never become big ones.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            Can you place a senior specialist, like a CPA or licensed engineer?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">That is not our sweet spot. We place assistants for bookkeeping and billing, executive administration, operations and back-office support, real estate transaction coordination, customer service, data entry, social media, and AI operations. If you need a licensed specialist, we will tell you honestly.</div>
+    <!-- ROADMAP -->
+    <section class="section section-dark" id="how">
+      <div class="container">
+        <span class="label label-light">How It Works</span>
+        <h2 class="section-title">Four-week pilot.<br>Calm ramp.</h2>
+        <div class="timeline-rail">
+          <div class="road-card">
+            <div><span class="label label-light">Week 1</span><h3>Scope and launch</h3></div>
+            <p>Pick one clean 10 hr/week seat, match in 6 to 10 days, and launch with daily checklists backed by our 7-day guarantee.</p>
+          </div>
+          <div class="road-card featured">
+            <div><span class="label label-light">Weeks 2 to 3</span><h3>Build rhythm</h3></div>
+            <p>Routine bookkeeping prep, data entry, and document chasing move steadily while you adjust handoffs and keep final review.</p>
+          </div>
+          <div class="road-card">
+            <div><span class="label label-light">Week 4</span><h3>Review and grow</h3></div>
+            <p>Check the workload against your goals. Stay at 10 hrs/week ($433/mo) or step up to 20 or 40 hrs/week when ready.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FINAL CTA -->
-  <section class="final-cta">
-    <div class="container">
-      <h2>Let us find your person.</h2>
-      <p>Send a few lines about the work you want off your plate, or book a short call. We’ll reply with clear next steps.</p>
-      <div class="final-ctas">
-        <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free Intro Call</a>
-        <a href="mailto:ewcvirtueassist@gmail.com?subject=I%20need%20a%20virtual%20assistant" class="btn btn-outline">Email George & Caroline</a>
+    <!-- FAQ -->
+    <section class="section section-light" id="faq">
+      <div class="container">
+        <div class="center-head">
+          <span class="label">Common Questions</span>
+          <h2 class="section-title">Straight answers.</h2>
+          <p class="section-lede">The details business owners ask before booking their first call.</p>
+        </div>
+        <div class="faq-wrap">
+          <details class="faq-item">
+            <summary><span>How do you check English skills and vet candidates?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">George meets every candidate one on one on a live video interview of about an hour before you ever see a profile. We test spoken and written English, verify work references, and complete a 4-point screen-share tech check before placement.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How does the 7-day replacement guarantee work?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Every placement includes a 7-day replacement guarantee at no extra fee. If the fit is not right or reliability issues appear, tell us and we search for a replacement within 7 days.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How are VA bonuses and raises protected in the contract?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">100% of any client bonuses or raises pass straight through to your virtual assistant. That promise is written directly into our Master Services Agreement (MSA). Our NDA covers confidentiality only.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What internet speed and backup power do you require?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Every candidate passes a live screen-share tech check confirming computer specs, at least 100 Mbps down and 20 Mbps up on fast.com, verified backup power for outages, and a quiet, private workspace.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How long does it take to match and start?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Most custom matches take 6 to 10 days because we search, interview, and run our live 1-hour tech check before presenting a candidate. You get one dedicated assistant, not a shared pool.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can I start at 10 hours a week instead of full-time?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Yes. Our starter pilot minimum is 10 hours per week ($433/month at a flat $10/hr all inclusive, with zero placement fees). You can stay at 10 hours or step up to 20 or 40 hours when your workload grows.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span>What tasks can my virtual assistant handle?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">We match dedicated Filipino virtual assistants across 7 core back-office roles: bookkeeping, accounting support, executive admin, admin assistance, data entry, customer service, and data reporting. You direct the daily work and keep final review.</div>
+          </details>
+        </div>
+        <div class="resources-row">
+          <a href="/compare-filipino-va-agencies" class="btn btn-outline-dark btn-sm">Compare VA Agencies</a>
+          <a href="/filipino-va-pricing-guide" class="btn btn-outline-dark btn-sm">2026 Pricing Guide</a>
+          <a href="/ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">8-Page Pilot PDF</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- CLOSING CTA -->
+    <section class="closing-section">
+      <div class="container">
+        <div class="closing-card">
+          <div>
+            <span class="label label-light">Next Step</span>
+            <h2>Ready to map out<br>your 10-hour seat?</h2>
+            <p>Book a free 30-minute matching call for US and Canadian business owners only, or send a quick note about the tasks you want off your plate.</p>
+          </div>
+          <div class="closing-actions">
+            <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-gold" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
+            <a href="mailto:ewcvirtueassist@gmail.com?subject=I%20need%20a%20virtual%20assistant" class="btn btn-glass">Email George</a>
+            <a href="/ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-glass">View Pilot PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-inner">
@@ -1267,11 +793,16 @@
   </footer>
 
   <script>
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+    function toggleMobileNav(btn) {
+      var nav = document.getElementById('mobile-nav');
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function closeMobileNav() {
+      var nav = document.getElementById('mobile-nav');
+      nav.classList.remove('open');
+      var btn = document.querySelector('.menu-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
   </script>
 
@@ -1281,7 +812,7 @@
     Cal("init", "30min", {origin:"https://app.cal.com"});
     Cal.config = Cal.config || {};
     Cal.config.forwardQueryParams = true;
-    Cal.ns["30min"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#0A1F44"},"dark":{"cal-brand":"#0A1F44"}},"hideEventTypeDetails":false,"layout":"month_view"});
+    Cal.ns["30min"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#0D241E"},"dark":{"cal-brand":"#0D241E"}},"hideEventTypeDetails":false,"layout":"month_view"});
   </script>
   <!-- Cal element-click embed code ends -->
 </body>
