@@ -167,7 +167,7 @@
       --border: #DCE2DC;
       --header-bg: rgba(250, 249, 245, 0.94);
       --hero-bg-color: #0D241E;
-      --hero-image: url('/images/hero-glass-emerald-gold.jpg');
+      --hero-image: url('images/hero-glass-emerald-gold.jpg');
       --hero-scrim: linear-gradient(90deg, rgba(13, 36, 30, 0.94) 0%, rgba(13, 36, 30, 0.80) 44%, rgba(13, 36, 30, 0.18) 74%, rgba(13, 36, 30, 0.12) 100%);
       --hero-scrim-mobile: linear-gradient(180deg, rgba(13, 36, 30, 0.90) 0%, rgba(13, 36, 30, 0.80) 60%, rgba(13, 36, 30, 0.94) 100%);
       --strip-bg: rgba(11, 29, 23, 0.68);
@@ -373,9 +373,9 @@
     .hairline-item { border-top: 1px solid var(--hairline); padding-top: 18px; }
     .hairline-item h3 { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
     .hairline-item p { font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
-    .hairline-stat { font-size: clamp(2.15rem, 3.6vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); margin: 8px 0 6px; }
-    .hairline-stat small { font-size: 1.02rem; font-weight: 500; margin-left: 3px; letter-spacing: 0; color: var(--muted); }
-    .hairline-stat.accent, .hairline-stat.accent small { color: var(--stat-accent); }
+    .hairline-item .hairline-stat { font-size: clamp(2.25rem, 3.6vw, 3.1rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); margin: 8px 0 6px; }
+    .hairline-item .hairline-stat small { font-size: 1.02rem; font-weight: 500; margin-left: 3px; letter-spacing: 0; color: var(--muted); }
+    .hairline-item .hairline-stat.accent, .hairline-item .hairline-stat.accent small { color: var(--stat-accent); }
     .inline-links-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
     .text-link { font-size: 0.92rem; font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--link-accent); padding-bottom: 2px; transition: color 0.18s ease; }
     .text-link:hover { color: var(--stat-accent); }
@@ -461,7 +461,7 @@
   <header>
     <div class="container header-inner">
       <a href="/" class="brand">
-        <img src="/EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" width="40" height="40" />
+        <img src="EWC_Virtue_Assist_Logo.jpg" alt="EWC Virtue Assist" width="40" height="40" />
         <span>EWC Virtue Assist</span>
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
@@ -500,7 +500,7 @@
             <p class="hero-sub">Start at 10 hours a week ($433/mo) with zero placement fees, a 1-hour live tech check, and a 7-day replacement guarantee.</p>
             <div class="hero-actions">
               <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-gold" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
-              <a href="/ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-glass">View 8-Page Pilot PDF</a>
+              <a href="ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-glass">View 8-Page Pilot PDF</a>
             </div>
             <p class="hero-note">Booking calendar is for US and Canadian business owners only.</p>
           </div>
@@ -587,7 +587,7 @@
           </div>
           <div class="photo-wrap">
             <div class="photo-frame photo-va">
-              <img src="/images/filipina-va-roles.jpg" alt="A Filipina virtual assistant working at a bright modern desk with a laptop and notebook" width="864" height="1152" loading="lazy" />
+              <img src="images/filipina-va-roles.jpg" alt="A Filipina virtual assistant working at a bright modern desk with a laptop and notebook" width="864" height="1152" />
             </div>
             <div class="float-glass-card">
               <p class="big num">7<small>roles</small></p>
@@ -639,7 +639,7 @@
           </div>
           <div class="photo-wrap">
             <div class="photo-frame landscape">
-              <img src="/images/vetting-workspace.jpg" alt="Clean quiet home office desk with laptop, dark notebook, brass tray, mug, desk lamp, and indoor plant" width="1152" height="864" loading="lazy" />
+              <img src="images/vetting-workspace.jpg" alt="Clean quiet home office desk with laptop, dark notebook, brass tray, mug, desk lamp, and indoor plant" width="1152" height="864" />
             </div>
           </div>
         </div>
@@ -652,7 +652,7 @@
         <div class="split-grid flip">
           <div class="photo-wrap order-first-mobile">
             <div class="photo-frame photo-founders">
-              <img src="/images/george-caroline-team.jpg" alt="George and Caroline collaborating across a bright wooden office desk with notebooks and a laptop" width="864" height="1152" loading="lazy" />
+              <img src="images/george-caroline-team.jpg" alt="George and Caroline collaborating across a bright wooden office desk with notebooks and a laptop" width="864" height="1152" />
             </div>
           </div>
           <div>
@@ -739,7 +739,7 @@
         <div class="resources-row">
           <a href="/compare-filipino-va-agencies" class="btn btn-outline-dark btn-sm">Compare VA Agencies</a>
           <a href="/filipino-va-pricing-guide" class="btn btn-outline-dark btn-sm">2026 Pricing Guide</a>
-          <a href="/ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">8-Page Pilot PDF</a>
+          <a href="ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm">8-Page Pilot PDF</a>
         </div>
       </div>
     </section>
@@ -756,7 +756,7 @@
           <div class="closing-actions">
             <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-gold" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
             <a href="mailto:ewcvirtueassist@gmail.com?subject=I%20need%20a%20virtual%20assistant" class="btn btn-glass">Email George</a>
-            <a href="/ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-glass">View Pilot PDF</a>
+            <a href="ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-glass">View Pilot PDF</a>
           </div>
         </div>
       </div>
