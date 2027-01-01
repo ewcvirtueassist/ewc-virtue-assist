@@ -12,7 +12,8 @@
 - [Executive Assistant & Back-Office VA](https://ewcvirtueassist.com/executive-assistant-va): Daily admin, email, calendar, vendor follow-up, data reporting, and optional strict security checks ($10/hr).
 - [Real Estate & Service Business VA](https://ewcvirtueassist.com/real-estate-service-va): Transaction coordination, CRM entry, scheduling, customer service, and client follow-up ($10/hr).
 - [Managed VA Agency vs. OnlineJobs.ph & MyOutDesk](https://ewcvirtueassist.com/compare-filipino-va-agencies): Honest side-by-side comparison of DIY job boards, enterprise agencies, and EWC Virtue Assist's $10/hr managed model.
-- [2026 Filipino Virtual Assistant Pricing Guide](https://ewcvirtueassist.com/filipino-va-pricing-guide): 2026 hourly rates, part-time vs. full-time monthly budgets, hidden DIY costs, and everything included in $10/hr.
+- [2026 Filipino Virtual Assistant Pricing Guide & Cost Calculator](https://ewcvirtueassist.com/filipino-va-pricing-guide#calculator): Interactive cost calculator (10 to 40 hrs/week vs. US/Canada W-2 and enterprise agencies), 2026 hourly rates, and everything included in $10/hr.
+- [8-Page Starter Pilot Proposal PDF](https://ewcvirtueassist.com/ewc-starter-pilot-proposal.pdf): Downloadable overview of the 10 hr/week ($433/mo) starter pilot, 7 core roles, 4-point live tech check, and 4-week rollout.
 - [Complete Reference (llms-full.txt)](https://ewcvirtueassist.com/llms-full.txt): Full structured overview, vetting criteria, and FAQ answers in Markdown.
 
 ## Core Service Areas
@@ -21,6 +22,10 @@
 - Data Entry & Data Reporting
 - Customer Service & Client Follow-Up
 - Real Estate Transaction Coordination
+
+## Free Resources & Downloads
+- Interactive VA Cost Calculator: https://ewcvirtueassist.com/filipino-va-pricing-guide#calculator
+- 8-Page Starter Pilot Proposal PDF: https://ewcvirtueassist.com/ewc-starter-pilot-proposal.pdf
 
 ## Contact & Booking
 - Book a Free 30-Min VA Hiring Call: https://cal.com/ewcvirtueassist/30min

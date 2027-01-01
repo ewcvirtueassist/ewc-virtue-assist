@@ -39,8 +39,26 @@
         "name": "Filipino Virtual Assistant Cost & Pricing (2026) | EWC",
         "description": "How much does a Filipino virtual assistant cost in 2026? See hourly rates, DIY vs agency pricing, hidden costs, and our flat $10/hr model.",
         "datePublished": "2026-12-14",
-        "dateModified": "2026-12-14",
+        "dateModified": "2027-01-01",
         "isPartOf": {
+          "@id": "https://ewcvirtueassist.com/#organization"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://ewcvirtueassist.com/filipino-va-pricing-guide#calculator",
+        "name": "Filipino Virtual Assistant Cost Calculator",
+        "url": "https://ewcvirtueassist.com/filipino-va-pricing-guide#calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "isAccessibleForFree": true,
+        "description": "Free interactive calculator comparing EWC Virtue Assist's flat $10/hr rate (10 to 40 hrs/week) against a local US or Canadian W-2 hire and a typical enterprise staffing agency.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "provider": {
           "@id": "https://ewcvirtueassist.com/#organization"
         }
       },
@@ -105,7 +123,7 @@
             "name": "What does a Filipino VA cost per month at EWC Virtue Assist?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At EWC Virtue Assist's flat $10/hr rate, 10 hours/week is $100/week (about $433/month), 20 hours/week is $200/week (about $866/month), and 40 hours/week is $400/week (about $1,733/month). There are no placement fees, setup fees, or hidden charges."
+              "text": "At EWC Virtue Assist's flat $10/hr rate, 10 hours/week is $100/week (about $433/month), 20 hours/week is $200/week (about $867/month), and 40 hours/week is $400/week (about $1,733/month). There are no placement fees, setup fees, or hidden charges."
             }
           },
           {
@@ -140,20 +158,23 @@
 
   <style>
     :root {
-      --primary: #0A1F44;
-      --primary-dark: #0A1F44;
+      --primary: #0D241E;
+      --primary-dark: #091A15;
       --accent: #B8901A;
       --accent-hover: #9A7815;
-      --slate: #2E405F;
-      --bg: #FFFFFF;
-      --bg-alt: #F4F6FA;
-      --text: #0A1F44;
-      --text-muted: #2E405F;
+      --slate: #3F554D;
+      --bg: #FAF9F5;
+      --bg-alt: #F0F3F0;
+      --text: #0F261F;
+      --text-muted: #3F554D;
       --white: #FFFFFF;
-      --border: #E2E6ED;
-      --radius: 12px;
-      --shadow: 0 4px 24px rgba(10, 31, 68, 0.08);
-      --shadow-lg: 0 12px 40px rgba(10, 31, 68, 0.12);
+      --border: #DCE2DC;
+      --emerald: #0F6B57;
+      --emerald-card: linear-gradient(145deg, #175A4A 0%, #103F34 55%, #0B241E 100%);
+      --gold-grad: linear-gradient(135deg, #D4AE3A 0%, #B8901A 100%);
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(13, 36, 30, 0.08);
+      --shadow-lg: 0 18px 46px rgba(11, 29, 23, 0.16);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -215,8 +236,8 @@
       text-align: center;
     }
     .btn-primary {
-      background: var(--accent); color: var(--primary-dark);
-      box-shadow: 0 4px 14px rgba(184, 144, 26, 0.30);
+      background: var(--gold-grad); color: #16120B;
+      box-shadow: 0 8px 22px rgba(184, 144, 26, 0.28);
     }
     .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-outline {
@@ -354,9 +375,189 @@
     }
     .pricing-table tbody tr:last-child td { border-bottom: none; }
     .pricing-table tbody tr.highlight-row td {
-      background: #FFFDF6;
+      background: #F4F8F6;
       font-weight: 600;
       color: var(--primary);
+    }
+
+    /* Interactive Cost Calculator */
+    .calc-shell {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+    }
+    .calc-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+    .calc-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .calc-group-head label {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .calc-readout {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--emerald);
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .preset-btn:hover { border-color: var(--emerald); }
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .calc-slider {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .calc-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--slate);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .calc-check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .calc-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 22px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .calc-card.ewc {
+      background: var(--emerald-card);
+      border-color: rgba(212, 174, 58, 0.48);
+      color: #FFFFFF;
+      box-shadow: 0 18px 36px rgba(11, 29, 23, 0.22);
+    }
+    .calc-card-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+    .calc-card.ewc .calc-card-tag { color: #E0BF56; }
+    .calc-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+    .calc-card.ewc h3 { color: #FFFFFF; }
+    .calc-monthly {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .calc-card.ewc .calc-monthly { color: #FFFFFF; }
+    .calc-monthly small {
+      font-size: 0.96rem;
+      font-weight: 600;
+      opacity: 0.72;
+      margin-left: 3px;
+      letter-spacing: 0;
+    }
+    .calc-meta {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-card.ewc .calc-meta {
+      border-top-color: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .savings-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 107, 87, 0.11);
+      color: #0D5949;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .calc-note {
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--slate);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .calc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
     }
 
     /* Cards */
@@ -459,13 +660,15 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-3, .vet-grid, .related-links { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .vet-grid, .related-links, .calc-controls, .calc-results { grid-template-columns: 1fr; }
       nav { display: none; }
     }
     @media (max-width: 600px) {
       .hero { padding: 56px 0 64px; }
       .hero::before { width: 8px; }
       section { padding: 56px 0; }
+      .calc-shell { padding: 24px 18px; }
+      .calc-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -504,7 +707,8 @@
           </p>
           <div class="hero-ctas">
             <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
-            <a href="/compare-filipino-va-agencies" class="btn btn-outline">Compare VA Agencies</a>
+            <a href="#calculator" class="btn btn-outline">Try Cost Calculator</a>
+            <a href="ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-outline">Pilot PDF</a>
           </div>
           <p class="hero-note">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -544,6 +748,100 @@
       </div>
     </div>
   </div>
+
+  <!-- INTERACTIVE VA COST CALCULATOR -->
+  <section id="calculator">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label">Free Interactive Tool</div>
+        <h2 class="section-title">Filipino VA Cost Calculator</h2>
+        <p class="section-sub">
+          Slide your weekly hours to compare EWC Virtue Assist's flat $10/hr rate against a local US or Canadian W-2 hire and a typical enterprise VA agency. No email required.
+        </p>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-controls">
+          <div>
+            <div class="calc-group-head">
+              <label for="calc-hours">Weekly hours needed</label>
+              <span class="calc-readout" id="calc-hours-out">10 hrs/wk</span>
+            </div>
+            <div class="calc-presets" role="group" aria-label="Preset weekly hours">
+              <button type="button" class="preset-btn active" data-hours="10">10 hrs/wk</button>
+              <button type="button" class="preset-btn" data-hours="20">20 hrs/wk</button>
+              <button type="button" class="preset-btn" data-hours="40">40 hrs/wk</button>
+            </div>
+            <input type="range" id="calc-hours" class="calc-slider" min="10" max="40" step="5" value="10" />
+            <div class="calc-ticks"><span>10 hrs</span><span>20 hrs</span><span>30 hrs</span><span>40 hrs</span></div>
+          </div>
+
+          <div>
+            <div class="calc-group-head">
+              <label for="calc-local-rate">Local US / Canada hourly wage</label>
+              <span class="calc-readout" id="calc-local-rate-out">$32/hr</span>
+            </div>
+            <input type="range" id="calc-local-rate" class="calc-slider" min="22" max="45" step="1" value="32" style="margin-top: 22px;" />
+            <div class="calc-ticks"><span>$22/hr</span><span>$30/hr</span><span>$38/hr</span><span>$45/hr</span></div>
+            <label class="calc-check">
+              <input type="checkbox" id="calc-overhead" checked />
+              <span>Include 15% payroll taxes &amp; overhead on local hire</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-card ewc">
+            <div>
+              <div class="calc-card-tag">EWC Virtue Assist</div>
+              <h3>Flat $10/hr, zero placement fee</h3>
+              <p class="calc-monthly"><span id="ewc-mo">$433</span><small>/mo</small></p>
+            </div>
+            <div class="calc-meta">
+              <div id="ewc-wk">$100/week all inclusive</div>
+              <div id="ewc-yr">Year 1 total: $5,200</div>
+              <div>7-day replacement guarantee</div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div>
+              <div class="calc-card-tag">Local US / Canada Hire</div>
+              <h3 id="local-title">$36.80/hr effective rate</h3>
+              <p class="calc-monthly"><span id="local-mo">$1,595</span><small>/mo</small></p>
+              <span class="savings-pill" id="local-savings">Save $13,936/yr with EWC</span>
+            </div>
+            <div class="calc-meta">
+              <div id="local-wk">$368/week estimated cost</div>
+              <div id="local-yr">Year 1 total: $19,136</div>
+            </div>
+          </div>
+
+          <div class="calc-card">
+            <div>
+              <div class="calc-card-tag">Enterprise VA Agency</div>
+              <h3 id="agency-title">$2,200/mo full-time minimum</h3>
+              <p class="calc-monthly"><span id="agency-mo">$2,200</span><small>/mo</small></p>
+              <span class="savings-pill" id="agency-savings">Save $21,200/yr with EWC</span>
+            </div>
+            <div class="calc-meta">
+              <div id="agency-wk">Many large agencies require full-time seats</div>
+              <div id="agency-yr">Year 1 total: $26,400</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="calc-note">
+          Math uses 52 weeks / 12 months rounded to the nearest dollar. Enterprise agency estimate assumes $18/hr or a $2,200/mo minimum retainer (whichever is higher), before any $5,000 recruiting fee some firms charge.
+        </p>
+
+        <div class="calc-actions">
+          <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
+          <a href="ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download 8-Page Starter Pilot PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 2026 MARKET RATE TABLE -->
   <section class="section-alt">
@@ -612,7 +910,7 @@
         <div class="card card-accent">
           <div class="budget-tag">Half-Time Operations</div>
           <div class="budget-price">$200 / week</div>
-          <div class="budget-sub">20 hours/week (~$866/month)</div>
+          <div class="budget-sub">20 hours/week (~$867/month)</div>
           <h3>Daily business rhythm</h3>
           <p>Ideal for steady bookkeeping and payroll prep, executive calendar and email coverage, vendor follow-up, data reporting, and customer service across your core operating hours.</p>
         </div>
@@ -655,7 +953,7 @@
         </div>
         <div class="vet-item">
           <div class="vet-num">4</div>
-          <h3>Tailored resume rewrite</h3>
+          <h3>Role-focused resume rewrite</h3>
           <p>Before you interview a finalist, we rewrite their resume around your actual tasks and note any skill gaps openly.</p>
         </div>
         <div class="vet-item">
@@ -686,7 +984,7 @@
         </div>
         <div class="faq-card">
           <h3>What does a Filipino VA cost per month at EWC Virtue Assist?</h3>
-          <p>At $10/hr flat, 10 hours/week is $100/week (~$433/month), 20 hours/week is $200/week (~$866/month), and 40 hours/week is $400/week (~$1,733/month). There are zero placement or setup fees.</p>
+          <p>At $10/hr flat, 10 hours/week is $100/week (~$433/month), 20 hours/week is $200/week (~$867/month), and 40 hours/week is $400/week (~$1,733/month). There are zero placement or setup fees.</p>
         </div>
         <div class="faq-card">
           <h3>Who gets client bonuses and pay raises at EWC Virtue Assist?</h3>
@@ -736,6 +1034,7 @@
       <div class="final-ctas">
         <a href="https://cal.com/ewcvirtueassist/30min" class="btn btn-primary" data-cal-link="ewcvirtueassist/30min" data-cal-namespace="30min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true","theme":"light"}'>Book a Free 30-Min Call</a>
         <a href="mailto:ewcvirtueassist@gmail.com?subject=2026%20VA%20Pricing%20Question" class="btn btn-outline">Email George &amp; Caroline</a>
+        <a href="ewc-starter-pilot-proposal.pdf" target="_blank" rel="noopener" class="btn btn-outline">View 8-Page Pilot PDF</a>
       </div>
       <p class="trust-line">
         Run by George and Caroline since 2018 at <a href="/">EWC Virtue Assist</a>, with 300+ VAs placed. Questions? Email <a href="mailto:ewcvirtueassist@gmail.com">ewcvirtueassist@gmail.com</a>.
@@ -770,13 +1069,82 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var hoursInput = document.getElementById('calc-hours');
+      var localInput = document.getElementById('calc-local-rate');
+      var overheadBox = document.getElementById('calc-overhead');
+      var presets = document.querySelectorAll('.preset-btn');
+
+      function fmt(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function updateCalc() {
+        var hrs = parseInt(hoursInput.value, 10);
+        var localBase = parseFloat(localInput.value);
+        var localRate = overheadBox.checked ? localBase * 1.15 : localBase;
+
+        var ewcWk = hrs * 10;
+        var ewcYr = ewcWk * 52;
+        var ewcMo = Math.round(ewcYr / 12);
+
+        var localWk = localRate * hrs;
+        var localYr = localWk * 52;
+        var localMo = Math.round(localYr / 12);
+
+        var agencyHrYr = 18 * hrs * 52;
+        var agencyMinYr = 2200 * 12;
+        var agencyYr = Math.max(agencyHrYr, agencyMinYr);
+        var agencyMo = Math.round(agencyYr / 12);
+
+        document.getElementById('calc-hours-out').textContent = hrs + ' hrs/wk';
+        document.getElementById('calc-local-rate-out').textContent = '$' + localBase + '/hr';
+
+        document.getElementById('ewc-mo').textContent = fmt(ewcMo);
+        document.getElementById('ewc-wk').textContent = fmt(ewcWk) + '/week all inclusive';
+        document.getElementById('ewc-yr').textContent = 'Year 1 total: ' + fmt(ewcYr);
+
+        var rateLabel = overheadBox.checked ? '$' + localRate.toFixed(2) + '/hr effective rate' : '$' + localBase + '/hr base wage';
+        document.getElementById('local-title').textContent = rateLabel;
+        document.getElementById('local-mo').textContent = fmt(localMo);
+        document.getElementById('local-wk').textContent = fmt(localWk) + '/week estimated cost';
+        document.getElementById('local-yr').textContent = 'Year 1 total: ' + fmt(localYr);
+        document.getElementById('local-savings').textContent = 'Save ' + fmt(localYr - ewcYr) + '/yr with EWC';
+
+        var usingMin = agencyMinYr >= agencyHrYr;
+        document.getElementById('agency-title').textContent = usingMin ? '$2,200/mo full-time minimum' : '$18/hr estimated agency rate';
+        document.getElementById('agency-mo').textContent = fmt(agencyMo);
+        document.getElementById('agency-wk').textContent = usingMin ? 'Many large agencies require full-time seats' : fmt(18 * hrs) + '/week at $18/hr';
+        document.getElementById('agency-yr').textContent = 'Year 1 total: ' + fmt(agencyYr);
+        document.getElementById('agency-savings').textContent = 'Save ' + fmt(agencyYr - ewcYr) + '/yr with EWC';
+
+        presets.forEach(function (btn) {
+          btn.classList.toggle('active', parseInt(btn.getAttribute('data-hours'), 10) === hrs);
+        });
+      }
+
+      presets.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          hoursInput.value = btn.getAttribute('data-hours');
+          updateCalc();
+        });
+      });
+
+      hoursInput.addEventListener('input', updateCalc);
+      localInput.addEventListener('input', updateCalc);
+      overheadBox.addEventListener('change', updateCalc);
+      updateCalc();
+    })();
+  </script>
+
   <!-- Cal element-click embed code begins -->
   <script type="text/javascript">
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
     Cal("init", "30min", {origin:"https://app.cal.com"});
     Cal.config = Cal.config || {};
     Cal.config.forwardQueryParams = true;
-    Cal.ns["30min"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#0A1F44"},"dark":{"cal-brand":"#0A1F44"}},"hideEventTypeDetails":false,"layout":"month_view"});
+    Cal.ns["30min"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#0D241E"},"dark":{"cal-brand":"#0D241E"}},"hideEventTypeDetails":false,"layout":"month_view"});
   </script>
   <!-- Cal element-click embed code ends -->
 </body>
